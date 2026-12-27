@@ -1204,6 +1204,200 @@ button.kcard>.set:active,.kcard>button:active{background:#F3F5F8}
 #arxiu-layer .nolloc{margin:2px 0 0}
 #arxiu-layer .sep{color:#8796AC!important;font-weight:400}
 #arxiu-layer .who.regby{margin-top:6px;font-size:13px;color:#44546A}
+.mA{align-items:stretch!important}
+.mA .mrt,.mA .mrt:not(:has(.risktag2)){align-self:stretch!important;justify-content:center!important;height:auto}
+.scard .xpre{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+.scard .xpre .xchip{display:flex!important;width:100%;box-sizing:border-box;flex-direction:row!important;flex-wrap:wrap;align-items:center!important;column-gap:6px!important}
+.scard .xpre .xpl::before{content:"·";margin-right:6px;color:#8796AC}
+#sheet-root .gx-whoh.uf{padding-bottom:14px}#sheet-root .gx-whoh.uf small{display:block;margin-top:3px;font-size:13px;color:#5F6F84}
+#sheet-root .ufc{background:#fff;border-radius:20px;padding:0 16px}
+#sheet-root .ufr{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;font-size:15px}
+#sheet-root .ufr+.ufr{border-top:1px solid #E6EAF0}#sheet-root .ufr>span{color:#5F6F84}#sheet-root .ufr>b{text-align:right}
+#sheet-root .ufq{padding:4px 12px;border-radius:99px;font-size:13px}#sheet-root .ufq.ok{background:#DDF0E5;color:#14553A}#sheet-root .ufq.no{background:#FBE0EC;color:#8E1F52}
+.msx+.gx-eur{margin-left:auto;margin-right:8px;flex:none}
+/* % de cada músic: posició fixa al mig de la fila, sense dependre de com cada navegador alinea els botons */
+.mA{display:block!important;position:relative;padding-right:80px!important}
+.mA .mrt,.mA .mrt:not(:has(.risktag2)){position:absolute!important;right:12px;top:50%;transform:translateY(-50%);height:auto!important;width:58px;display:flex!important;flex-direction:column;align-items:center!important}
+.mA .mrt .risktag2[aria-hidden=true]{display:none!important}
+.mA .ux{display:block}
+
+#sheet-root .sheet.md .hd{margin-bottom:6px!important}
+#sheet-root .sheet.md .stiles{margin-top:12px!important}
+#sheet-root .uftags{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:12px}
+#sheet-root .uftags span{background:#fff;border:1px solid #D5DCE5;border-radius:99px;padding:5px 13px;font-size:13px;font-weight:700;color:#102A43}
+#view .kcard .row:has(.msx){padding-top:7px!important;padding-bottom:7px!important;min-height:48px!important}
+#view .msx .s17{font-size:15.5px;line-height:19px;display:block}#view .msx .mss{font-size:12.5px;line-height:16px;display:block;margin:0}
+#sheet-root .gx-whoh.uf small{font-size:16px!important}
+#sheet-root .sheet.gx .gx-card.gx-pad{padding:14px 16px!important;display:flex!important;flex-direction:column}
+#sheet-root .sheet.gx .gx-card.gx-pad>.field{margin:0!important;padding:0!important;border:0!important}
+#sheet-root .sheet.gx .gx-card.gx-pad{row-gap:14px!important}
+#sheet-root .sheet.gx .gx-card.gx-pad .field>span:first-child{margin-top:0!important}
+#sheet-root .uftags.ro{justify-content:flex-start;margin-top:0}#sheet-root .uftags.ro span{background:#EEF1F6;border-color:#EEF1F6}
+/* fletxes de la targeta de sessió: mateixa mida, amb fons perquè es vegi que es poden prémer */
+.sbox .top .nb{background:rgba(255,255,255,.16)!important;border-radius:50%!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.sbox.off .top .nb{background:#fff!important;box-shadow:0 1px 3px rgba(15,34,54,.18),inset 0 0 0 1px #A9B5C3}
+.sbox .top .nb:active{transform:scale(.9);background:rgba(255,255,255,.3)!important}
+.scard .spill.n{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip:rect(0 0 0 0);padding:0!important;border:0!important}
+.scard:has(.spill.n) .x .a{padding-right:0!important}
+#view .kcard .row:has(.msx){padding:10px 14px!important;min-height:56px!important;align-items:center}
+#view .msx{line-height:1}#view .msx .s17{font-size:16px;line-height:20px}#view .msx .mss{font-size:13px;line-height:17px}
+/* fitxa d'usuari: nom centrat a la capçalera, a la mateixa línia que la X */
+#sheet-root .sheet.ufx .hd{align-items:center!important;margin-bottom:0!important;gap:8px}
+#sheet-root .sheet.ufx .hd::before{content:"";width:44px;flex:none}
+#sheet-root .sheet.ufx .hd h2{flex:1;max-width:none;min-width:0;text-align:center;padding:0!important;line-height:1.25}
+#sheet-root .sheet.ufx .hd h2 .gx-eur{width:26px;height:26px;font-size:13px;margin-left:4px;vertical-align:2px}
+#sheet-root .sheet.ufx .gx-whoh.uf{padding:0!important;margin:0!important}
+#sheet-root .sheet.ufx .gx-whoh.uf small{display:block;text-align:center;margin:0}
+#sheet-root .sheet.ufx .uftags{margin-top:10px}
+#sheet-root .sheet.ufx .uftags span.r{background:#102A43;border-color:#102A43;color:#fff}
+/* fletxes de la sessió: cercle més petit (32px), la zona per tocar continua sent de 44px */
+.sbox .top>div{top:-10px!important;right:-10px!important}
+.sbox .top .nb{position:relative;background:none!important;box-shadow:none!important;opacity:1!important}
+.sbox .top .nb::before{content:"";position:absolute;inset:6px;border-radius:50%;background:rgba(255,255,255,.15)}
+.sbox .top .nb svg{position:relative;width:17px!important;height:17px!important}
+.sbox.off .top .nb::before{background:#fff;box-shadow:inset 0 0 0 1px #A9B5C3}
+.sbox .top .nb:active::before{background:rgba(255,255,255,.34)}
+/* títol del full de secció: alineat amb els noms i centrat amb la X */
+#sheet-root .sheet.ls .hd{align-items:center!important;margin:0 0 2px!important;padding:0 4px 0 16px}
+#sheet-root .sheet.ls .hd h2{padding:0!important}
+#sheet-root .sheet.gx h2 .hroles{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#sheet-root .sheet.gx h2 .hroles .rolepill{font-size:13px;letter-spacing:0;line-height:18px}
+#sheet-root .sheet.gx .u-reset{width:100%;min-height:44px;margin-top:2px;justify-content:center;text-align:center}
+/* targeta Quota: files iguals, separades per una línia */
+#sheet-root #u-quota .gx-card.gx-pad{padding:4px 16px!important;row-gap:0!important}
+#sheet-root #u-quota .toggle-row{margin:0!important;min-height:56px}
+#sheet-root #u-quota .toggle-row:not([hidden])~.toggle-row{border-top:1px solid #E3E7ED}
+#sheet-root #u-quota .gx-card.gx-pad>.field:not([hidden]){padding:4px 0 12px!important}
+/* Arxiu al mòbil: la barra es queda sempre al seu lloc i les fitxes li passen per sobre, com als altres menús */
+@media (max-width:699px){
+#app #arxiu-layer{z-index:auto!important;transform:none!important}
+#app #tabbar{z-index:30!important}
+#app:has(#arxiu-layer .sheet-bg,#arxiu-layer .page) .tb{visibility:hidden}
+}
+/* punt d'avís de les seccions: més petit */
+#view .seccard .sf i{width:12px!important;height:12px!important;border-width:2px!important;box-shadow:none!important;top:-4px!important;right:-3px!important}
+#view .seccard .sf i::after{width:3px!important;height:3px!important}
+#sheet-root .um-cap{display:flex;justify-content:space-between;align-items:center;margin:18px 4px 8px;font-size:14px;font-weight:700;color:#44546A}
+#sheet-root .um-risk{font-size:12px;padding:3px 10px;border-radius:99px;background:#FBE0EC;color:#8E1F52}
+#sheet-root .um-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#sheet-root .um-tiles>div{background:#fff;border-radius:18px;padding:12px 6px;text-align:center}
+#sheet-root .um-tiles b{display:block;font:700 26px/1.1 var(--sf);font-variant-numeric:tabular-nums}
+#sheet-root .um-tiles span{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}
+#sheet-root .um-rows{background:#fff;border-radius:18px;padding:0 16px;margin-top:8px}
+#sheet-root .um-rows>div{display:flex;justify-content:space-between;gap:12px;padding:13px 0;font-size:14.5px}
+#sheet-root .um-rows>div+div{border-top:1px solid #E3E7ED}
+#sheet-root .um-rows span{color:var(--ink2);flex:none}
+#sheet-root .um-rows b{text-align:right}
+#sheet-root .um-tiles>div.a{background:#DCEFE4;color:#14553A}#sheet-root .um-tiles>div.a.low{background:#F9DCDE;color:#8E1B22}
+#sheet-root .um-tiles>div.p{background:#DCE9F7;color:#174A78}#sheet-root .um-tiles>div.f{background:#FBEBC8;color:#6E4A05}
+#sheet-root .um-tiles>div span{color:inherit}
+/* punt d'avís: mida intermèdia */
+#view .seccard .sf i{width:17px!important;height:17px!important;top:-6px!important;right:-5px!important}
+#view .seccard .sf i::after{width:5px!important;height:5px!important}
+/* marcs com al full de secció; les faltes, en blanc */
+#sheet-root .um-tiles>div{border:1.5px solid #B8C3D1}
+#sheet-root .um-tiles>div.a{border-color:#5E9C7D}#sheet-root .um-tiles>div.a.low{border-color:#D0747B}
+#sheet-root .um-tiles>div.p{border-color:#6D97C6}
+#sheet-root .um-tiles>div.f{background:#fff;color:#102A43}
+/* punt d'avís ple, sense centre blanc */
+#view .seccard .sf i::after{display:none!important}
+#view .seccard .sf i{width:15px!important;height:15px!important;top:-5px!important;right:-4px!important}
+.sheet.tm .tm-card,.tm-card{background:var(--surface,#fff);border-radius:20px;padding:2px 14px;margin-bottom:12px}
+.tm-row,.q-row{display:flex;align-items:center;gap:10px;width:100%;min-height:62px;padding:8px 0;background:none;border:0;border-bottom:1px solid #E3E7ED;text-align:left;font:inherit;color:inherit}
+.tm-card>:last-child{border-bottom:0}
+.tm-row>span,.q-row>span{flex:1;min-width:0;display:flex;flex-direction:column}
+.tm-row small,.q-row small,.tm-opt small,.tm-acts small,.sm-proj small{font-size:13px;color:#52657A;font-weight:400}
+.tm-row .gx-ch{width:18px;height:18px;flex:none;fill:none;stroke:#8796AC;stroke-width:2}
+.tm-tag{font-style:normal;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap;background:#E6E9EF;color:#4A5B72}
+.tm-tag.v{background:#DCF0E4;color:#17603A}.tm-tag.j{background:#FBEBC6;color:#6B4A05}
+.btn.tm-wide{width:100%;margin-top:8px}
+.tm-opt{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #E3E7ED;cursor:pointer;min-height:56px}
+.tm-opt input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#102A43}
+.tm-opt input:disabled+span{opacity:.45}
+.tm-opt span{display:flex;flex-direction:column}
+.tm-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tm-acts button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:68px;padding:12px 14px;border:0;border-radius:18px;background:#fff;text-align:left;font:inherit;color:inherit;box-shadow:inset 0 0 0 1.5px #B8C3D1}
+.tm-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.tm-two label,.cr label{display:block;min-width:0;margin-top:10px}.tm-two .inp,.cr .inp{width:100%;min-width:0;box-sizing:border-box}
+.tm-det{margin-top:18px}.tm-det summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:700;cursor:pointer;list-style:none}
+.tm-det summary::-webkit-details-marker{display:none}.tm-det summary:after{content:'+';font-size:22px;font-weight:400}.tm-det[open] summary:after{content:'−'}
+.tm-check{display:flex;gap:10px;align-items:center;min-height:52px;cursor:pointer}.tm-check input{width:24px;height:24px;flex:none;accent-color:#102A43}
+.tm-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.tm-chips>span{font-size:13px;color:#52657A;margin-right:4px}
+.tm-chips button{min-width:44px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #CBD3DD;background:#fff;font:inherit;font-size:14px;color:inherit}
+.tm-chips button.on{background:#102A43;border-color:#102A43;color:#fff;font-weight:700}
+.cr .tm-chips{flex-wrap:nowrap}.cr .tm-chips button{flex:1;min-width:0;padding:0}
+.cr-cal{background:#fff;border-radius:20px;padding:10px}
+.cr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.cr-top button{width:44px;height:44px;border-radius:50%;border:0;background:#EEF1F5;display:flex;align-items:center;justify-content:center;color:#102A43}.cr-top button:disabled{opacity:.3}
+.cr-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cr-days>i{font-style:normal;font-size:12px;color:#66758A;padding:4px 0}
+.cr-days button{height:40px;border:0;border-radius:12px;background:none;font:inherit;font-size:14px;color:inherit;padding:0}
+.cr-days button.s,.cr-leg i.s{background:#102A43;color:#fff;font-weight:700}
+.cr-days button.x,.cr-leg i.x{background:#F9DCDE;color:#8E1B22;font-weight:700;text-decoration:line-through}
+.cr-days button.u,.cr-leg i.u{box-shadow:inset 0 0 0 2px #8796AC;color:#66758A}
+.cr-days button.np{box-shadow:inset 0 0 0 3px #E08A1E}
+.cr-days button:disabled:not(.u){opacity:.25}
+.cr-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#52657A;margin:10px 4px 2px}.cr-leg span{display:flex;align-items:center;gap:5px}.cr-leg i{width:14px;height:14px;border-radius:5px}
+.cr-hol{font-size:13px;color:#8E1B22;margin:8px 4px 2px;line-height:1.5}
+.q-big{background:#fff;border-radius:20px;padding:14px 16px;margin-bottom:10px}.q-big b{font-size:30px}.q-big span{margin-left:8px;font-size:14px;color:#52657A}.q-big .sm-bar{margin-top:8px;display:block}
+.q-eur{width:48px;height:48px;flex:none;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center}
+.q-eur i{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;background:#FBE7AE;color:#6B4A05}
+.q-eur.ok i{background:#D5EEDD;color:#17603A}
+.sm-bar{height:8px;border-radius:4px;background:#E3E7ED;overflow:hidden;display:block}.sm-bar i{display:block;height:100%;background:#1F7A50;border-radius:4px}
+.sm-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 2px 10px}.sm-head b{font-size:44px;line-height:1;letter-spacing:-.02em}.sm-head span{font-size:14px;color:#52657A}.sm-head em{font-style:normal;font-weight:700}.sm-head em.up{color:#17603A}.sm-head em.dn{color:#8E1B22}
+.sm-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sm-tiles>div{background:#fff;border:1.5px solid #B8C3D1;border-radius:16px;padding:10px 6px;text-align:center}
+.sm-tiles b{display:block;font-size:22px}.sm-tiles b i{font-style:normal;font-size:14px;color:#66758A}.sm-tiles span{display:block;font-size:12px;color:#52657A;line-height:1.25}
+.sm-cap{font-size:14px;margin:18px 4px 6px;color:#3A4C63}
+.sm-card{background:#fff;border-radius:20px;padding:10px 14px}
+.sm-stack{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:4px 0 8px}
+.sm-key{display:flex;align-items:center;gap:8px;font-size:14px;min-height:28px}.sm-key>i{width:11px;height:11px;border-radius:3px;flex:none}.sm-key span{flex:1}.sm-key small{width:38px;text-align:right;color:#66758A}
+.sm-card p{margin:8px 0 2px;font-size:14px}
+.sm-cols{display:flex;gap:6px;align-items:stretch;padding:12px 10px 8px}
+.sm-cols>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.sm-cols b{font-size:12px}.sm-cols span{height:86px;width:100%;max-width:30px;display:flex;align-items:flex-end}.sm-cols span i{display:block;width:100%;background:#1F7A50;border-radius:6px 6px 2px 2px}.sm-cols small{font-size:11.5px;color:#66758A}
+.sm-line{display:grid;grid-template-columns:96px minmax(0,1fr) 42px;align-items:center;gap:2px 10px;padding:7px 0;border-bottom:1px solid #EEF1F5;font-size:14px}.sm-line:last-child{border:0}.sm-line b{text-align:right}.sm-line small{grid-column:1/-1;font-size:12.5px;color:#66758A}
+.sm-proj{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #EEF1F5}.sm-proj:last-child{border:0}.sm-proj>span{flex:1;min-width:0;display:flex;flex-direction:column}.sm-proj b{font-size:14.5px}.sm-proj strong{font-size:14px;white-space:nowrap}
+.sm-proj[style]:before{content:'';width:5px;align-self:stretch;border-radius:3px;background:var(--c)}
+#print-root{display:none}
+.tm-two label.w{grid-column:1/-1}
+.tm-old{margin:0 0 8px}
+.sm-seg{margin:0 0 12px}.sm-seg button{font-size:13.5px;padding-left:4px;padding-right:4px}
+.sm-duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.sm-duo>div{border-radius:18px;padding:12px 14px;border:1.5px solid #5E9C7D;background:#DCEFE4;color:#14502F}
+.sm-duo>div.p{background:#DCE9F7;border-color:#6D97C6;color:#163F6B}.sm-duo>div.low{background:#F9DCDE;border-color:#D0747B;color:#8E1B22}
+.sm-duo span{display:block;font-weight:700;font-size:14px}.sm-duo b{display:block;font-size:38px;line-height:1.1;letter-spacing:-.02em}.sm-duo small{font-size:12px}
+.sm-lead{margin:2px 0 8px!important}
+.sm-key b{width:34px;text-align:right;font-size:16px}
+.sm-empty{margin:14px 4px}
+.red{color:#8E1B22}.grn{color:#17603A}
+.sm-box{margin-bottom:8px;padding:12px 14px}
+.sm-box .smh{display:flex;align-items:baseline;gap:8px}.sm-box .smh>b{font-size:15.5px}.sm-box .smh>small{font-size:12.5px;color:#66758A}.sm-box .smh>strong{margin-left:auto;font-size:20px}
+.sm-box>.sm-bar{margin:8px 0}.sm-box.low .sm-bar i{background:#B3323B}.sm-box.low .h>strong{color:#8E1B22}
+.sm-box>small{font-size:12.5px;color:#66758A}
+.sm-box .smf{display:flex;gap:8px;margin-top:8px}.sm-box .smf span{flex:1;min-width:0;font-size:11.5px;color:#52657A;line-height:1.25}.sm-box .smf b{display:block;font-size:16px;color:#102A43}
+.sm-pj{border-left:6px solid var(--c)}
+.sm-box .tm-det{margin:0}.sm-box .tm-det summary{gap:10px}.sm-box .tm-det summary .smh{flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:0}
+.sm-box .tm-det summary>strong{white-space:nowrap}.sm-box .tm-det summary:after{font-size:18px;color:#8796AC}
+.sm-box ul{margin:4px 0 0;padding-left:18px;font-size:13.5px}
+.sm-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sm-trio>div{background:#fff;border:1.5px solid #B8C3D1;border-radius:16px;padding:10px 4px;text-align:center}.sm-trio span{display:block;font-size:12px;color:#52657A}.sm-trio strong{font-size:14.5px;white-space:nowrap}
+#print-root .sm-box,#print-root .sm-duo,#print-root .sm-tiles{break-inside:avoid}#print-root .sm-part{font-size:16px;margin:20px 0 8px;break-after:avoid}
+.sheet.tm .sm-card,.sheet.tm .tm-card{border:1.5px solid #DCE1E9}.sheet.tm .sm-box.sm-pj{border-left:6px solid var(--c)}
+.q-link .gx-card{margin-bottom:0}.q-link+*{margin-top:10px!important}.q-link+*>:first-child{margin-top:0!important}
+.sm-tiles.five{grid-template-columns:repeat(6,minmax(0,1fr))}.sm-tiles.five>div{grid-column:span 2}.sm-tiles.five>div:nth-child(n+4){grid-column:span 3}
+.sm-best b{font-size:19px!important;line-height:1.2!important;margin:4px 0 2px;letter-spacing:0!important}.sm-best small{font-size:22px!important;font-weight:800}
+.sm-tab{width:100%;border-collapse:collapse;font-size:14px}.sm-tab th{font-size:12px;color:#66758A;font-weight:700;text-align:right;padding:4px 0 6px;vertical-align:bottom}.sm-tab th small{display:block;font-weight:400;font-size:10.5px}
+.sm-tab td{text-align:right;padding:9px 0;border-top:1px solid #E6EAF0}.sm-tab th:first-child,.sm-tab td:first-child{text-align:left}.sm-tab td:first-child{font-weight:700}
+.sm-box .smh>strong{text-align:right;line-height:1.1}.sm-box .smh>strong small{display:block;font-size:11.5px;font-weight:400;color:#66758A}
+@media print{
+ body.printing>*:not(#print-root){display:none!important}
+ body.printing,html:has(body.printing){height:auto!important;overflow:visible!important;background:#fff!important;position:static!important}
+ body.printing #print-root{display:block!important;color:#102A43;padding:0 4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #print-root h1{font-size:20px;margin:0}#print-root h2{font-size:15px;font-weight:400;margin:2px 0 14px}
+ #print-root .sm-card{border:1px solid #CBD3DD;break-inside:avoid}#print-root .sm-cap{break-after:avoid}
+}
 </style>
 <style>
 .acc{padding-bottom:24px}
@@ -1438,7 +1632,7 @@ function byInstrumentOrder(sec) {
 const parseAmt = v => { let t = String(v ?? '').replace(/[\s€\u00a0]/g, '').replace('−', '-'); if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.'); else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, ''); const n = t === '' ? NaN : Number(t); return isFinite(n) ? n : NaN; };
 /** El proper divendres lliure (sense sessió a les 21:30 i que no sigui festiu fix). */
 const nextFriday = () => { const d = parseISO(TODAY); d.setDate(d.getDate() + ((5 - d.getDay() + 7) % 7)); for (let i = 0; i < 52 && (isHoliday(isoDate(d)) || S.sessions.some(x => x.date === isoDate(d) && x.time === '21:30')); i++) d.setDate(d.getDate() + 7); return isoDate(d); };
-const isHoliday = date => ['01-01','01-06','05-01','06-24','08-15','09-11','10-12','11-01','12-06','12-08','12-25','12-26'].includes(date.slice(5));
+const isHoliday = date => !!holidayName(date);
 const badTimes = (a, b) => !!(a && b && b <= a && b > '04:00');   // passada la mitjanit (p. ex. 21:30–00:00) és vàlid
 const normText = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const timeRange = s => s.time ? (s.end ? `${s.time}–${s.end}` : s.time) : '';
@@ -1470,7 +1664,7 @@ function userFromRow(r) {
     roles: r.roles && r.roles.length ? r.roles : ['musician'], active: r.active !== false, mustChangePassword: !!r.must_change_password,
     countsFrom: r.counts_from || '',
     ...(r.archived ? { archived: r.archived } : {}), ...(Array.isArray(r.seasons) ? { seasons: r.seasons } : {}),
-    feePaid: typeof r.fee_paid === 'boolean' ? r.fee_paid : null };   // null = no hi tens accés (només Junta i administració la reben)
+    feePaid: typeof r.fee_paid === 'boolean' ? r.fee_paid : null, ...(r.fees && typeof r.fees === 'object' ? { fees: r.fees } : {}) };   // null = no hi tens accés (només Junta i administració la reben)
 }
 function projectFromRow(r) {
   return { id: r.id, name: r.name, color: r.color, from: r.from_date || '', to: r.to_date || '',
@@ -1637,7 +1831,7 @@ function stable(v) {
 }
 const userSync = u => ({ id: u.id, name: u.name, section: u.section || '', instrument: u.instrument || '', roles: rolesOf(u), active: u.active !== false, countsFrom: u.countsFrom || '',
   archived: u.archived || '', ...(Array.isArray(u.seasons) ? { seasons: u.seasons } : {}),
-  ...(typeof u.feePaid === 'boolean' ? { feePaid: u.feePaid } : {}) });
+  ...(typeof u.feePaid === 'boolean' ? { feePaid: u.feePaid } : {}), ...(u.fees && Object.keys(u.fees).length ? { fees: u.fees } : {}) });
 function snapshot() {
   const byId = (arr, view) => new Map(arr.map(x => [x.id, stable(view ? view(x) : x)]));
   const A = arch();
@@ -1773,6 +1967,7 @@ const can = {
   viewIncidents: inc => P('st') >= 2 || can.reviewIncident(inc),
   /** Credencials d'altres usuaris (cadascú canvia la seva pròpia des del perfil). Les d'un administrador, només un administrador. */
   credentials: target => !!me() && !!target && !!P('usr') && (hasRole(me(), 'admin') || !hasRole(target, 'admin')),
+  reset: target => !!me() && !!target && !!target.id && target.id !== ME && (hasRole(me(), 'admin') || (hasRole(me(), 'board') && !hasRole(target, 'admin'))),
   /** Qui pot saber que una persona concreta està en risc. */
   seeRisk: target => { const u = me(); if (!u || !target) return false; return u.id === target.id || P('st') >= 2 || (P('st') === 1 && sameSec(u, target)); },
   seeMember: target => { const u = me(); if (!u || !target) return false; return u.id === target.id || P('st') >= 2 || P('fit') >= 2 || !!P('usr') || ((P('st') > 0 || P('fit') > 0) && sameSec(u, target)); },
@@ -1838,7 +2033,7 @@ const nextSeasonStart = () => { const L = seasonList(); let y = +seasonNameOf(TO
 const seasonChip = () => { const x = seasonSel(); return x ? `<button class="chip" data-act="pick-season" aria-label="Temporada ${esc(x.id)}. Canvia-la">${esc(x.id)} ${chv('')}</button>` : ''; };
 const seasonBanner = () => '';
 function seasonPickSheet() {
-  const L = seasonList().filter(x => !x.off), sel = seasonSel();
+  const L = seasonList().filter(x => !x.off && canSeeSeason(x)), sel = seasonSel();
   sheet({ title: 'Temporada', body: `<ul class="picklist">${L.map((x, i) => `<li><button data-act="season-go" data-id="${esc(x.id)}" aria-current="${x === sel}"><span style="display:flex;flex-direction:column;align-items:flex-start"><span>${esc(x.id)}</span><span class="s13 muted">${seasonState(x)}</span></span>${x === sel ? `<span style="color:var(--accent)">${ICON.check}</span>` : ''}</button></li>`).join('')}</ul>` });
 }
 const seasonMusicians = () => S.users.filter(u => u.section && u.active !== false && perm(u, 'cens') > 0);
@@ -1991,7 +2186,7 @@ function allSessionsRaw() {
   return S.sessions.map(decorate).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
 }
 /** Les sessions de la temporada triada (per defecte, l'actual). Tot el calendari, la llista i les estadístiques en parteixen. */
-function allSessions() { return allSessionsRaw().filter(s => inSelSeason(s.date)); }
+function allSessions() { return allSessionsRaw().filter(s => inSelSeason(s.date) && canSeeSeason(seasonOfDate(s.date))); }
 const sessionById = id => allSessionsRaw().find(s => s.id === id) || null;
 /** Totes les seccions són sempre convocades a cada sessió. */
 const convoked = () => true;
@@ -2017,7 +2212,7 @@ async function loadExempt() {
     const changed = JSON.stringify(m) !== JSON.stringify(EXEMPT); EXEMPT = m; if (changed) render();
   } catch (e) { console.warn(e); }
 }
-const hasFee = x => canFee() && !isExempt(x) && typeof x.feePaid === 'boolean' && x.active !== false && !rolesOf(x).every(r => r === 'admin' || r === 'director');
+const hasFee = x => seeFee(x) && !isExempt(x) && typeof x.feePaid === 'boolean' && x.active !== false && !rolesOf(x).every(r => r === 'admin' || r === 'director');
 const feeCounts = () => { const l = S.users.filter(hasFee); return { pending: l.filter(x => !x.feePaid).length, paid: l.filter(x => x.feePaid).length }; };
 const inSession = (s, u) => inCensus(u) && !excludedFrom(s, u) && !beforeStart(s, u);
 const aKey = (sid, uidv) => `${sid}|${uidv}`;
@@ -2260,7 +2455,7 @@ function toolbarHTML(light) {
 /** Sense botó de contrasenya a la capçalera ni a la barra lateral. */
 const needsPwBtn = () => false;   // tothom la canvia des de Perfil › Compte
 /** Zones de l'app (prototip): Junta i administració, totes; direcció, només l'arxiu. */
-const ZONES = { arxiu: ['Arxiu', 'Consulta obres, partitures i repertori de la banda'], comptes: ['Comptes', 'Moviments, projectes i exportació'] };
+const ZONES = { arxiu: ['Arxiu', 'Consulta repertori i projectes de la banda'], comptes: ['Comptes', 'Saldo actual, despeses i moviments'] };
 const zonesFor = u => !u ? [] : perm(u, 'com') ? ['arxiu', 'comptes'] : ['arxiu'];
 /** A l'Arxiu tothom consulta i registra obres noves (queden pendents d'acceptar); edita Junta, director i administració. */
 const arxRol = u => perm(u, 'arx') ? 'edicio' : 'consulta';
@@ -3424,7 +3619,7 @@ function statTiles(c, mean, risk, group) {
   const f = c.FJ + c.FNJ, p = rate(c), min = Math.round((1 - maxFaltesRate()) * 100);
   const low = risk || (p != null && attendanceTone(p) === 'alert');
   return `<div class="stiles"><div class="st att ${low ? 'low' : ''}"><span class="h">Assistència</span><b>${pctH(p)}</b><span>mínim ${min}%${risk !== undefined && low && ui.statsProj !== 'all' ? '<i class="risktag2">En risc</i>' : ''}</span></div>
-    <div class="st pun"><span class="h">Puntualitat</span><b>${pctH(punctualityRate(c))}</b>${group ? '' : `<span>${c.R} ${c.R === 1 ? 'retard' : 'retards'}</span>`}</div>
+    <div class="st pun"><span class="h">Puntualitat</span><b>${pctH(punctualityRate(c))}</b><span>${group ? 'arriben a l’hora' : `${c.R} ${c.R === 1 ? 'retard' : 'retards'}`}</span></div>
     ${group ? `<div class="st wide"><b>${mean == null ? '—' : mean.toLocaleString('ca')}</b><span>faltes de mitjana per assaig</span></div>` : `<div class="st fal"><div><span class="h">Faltes</span><b>${f}</b></div><div class="det"><span>${sdot('F')}${c.FJ} justificades</span><span>${sdot('X')}${c.FNJ} no justificades</span></div></div>`}</div>`;
 }
 function meanMissing(mem, sessions) {
@@ -3481,6 +3676,7 @@ function viewStats() {
     const list = perMusic(mem, sessions, false);
     return wide() ? head + cols(mine + top, list, 'eq stats') : head + mine + top + list;
   }
+  if (seasonsOn() && seasonSel()) head += `<button type="button" class="btn s sm lwide" data-act="season-summary" data-id="${esc(seasonSel().id)}" style="width:100%;margin-bottom:10px">Resum de la temporada</button>`;
   const all = censusUsers(), top = statHero('Assistència de la banda', aggCounts(all, sessions), meanMissing(all, sessions));
   const secs = statSecs(sessions), list = perMusic(all, sessions, true);
   return wide() ? head + cols(mine + top + secs, list, 'eq stats') : head + mine + top + secs + list;
@@ -3511,7 +3707,7 @@ function viewManage() {
   if (!tabs.some(t => t[0] === ui.manage)) ui.manage = tabs.length ? tabs[0][0] : 'usuaris';
   const bar = tabs.length > 1 ? `<div class="seg" style="margin:14px 0 20px">${tabs.map(([k, n]) => `<button class="${ui.manage === k ? 'on' : ''}" data-act="manage" data-id="${k}">${n}</button>`).join('')}</div>` : '';
   const title = `<div style="display:flex;justify-content:space-between;align-items:center"><h1 class="title">${P('fit') >= 2 || P('usr') || P('rol') || P('quo') || ui.manage !== 'usuaris' ? 'Gestió' : 'La meva secció'}</h1>${can.createUsers() && ui.manage === 'usuaris' ? '<button class="btn p sm" data-act="new-user">+ Usuari</button>' : ''}</div>`;
-  if (ui.manage === 'usuaris') { ui.gsub = ''; return title + bar + manageUsers(); }
+  if (ui.manage === 'usuaris') { if (ui.gsub === 'quo' && P('quo')) return gxQuotes(); ui.gsub = ''; return title + bar + quotesRow() + manageUsers(); }
   const body = ui.manage === 'config' ? gxConfig() : gxData();
   return ui.gsub ? body : title + bar + body;
 }
@@ -3602,7 +3798,7 @@ function gxConfig() {
       gxRow('Els retards compten', 'Si ho desactives, resten', { r: `<label class="switch"><input type="checkbox" data-act="toggle-late" ${c.countLateAsPresent ? 'checked' : ''} aria-label="Els retards compten com a assistència"><span></span></label>` }))
     + gxNote('Un músic queda en risc quan les seves faltes, justificades o no, passen del límit.'));
   if (sub === 'cal' && app) return gxPage('Configuració', 'Calendari', gxCard(
-      seasonsOn() && gxRow('Temporades', 'Direcció i visibilitat', { a: 'data-act="season-manage"' }),
+      seasonsOn() && gxRow('Temporades', '', { a: 'data-act="season-manage"' }),
       gxRow('Ubicacions d’assaig', '', { a: 'data-act="edit-places"', r: gxVal((c.places || []).length) + GX_CH }),
       gxRow('Tipus d’activitat', '', { a: 'data-act="edit-types"', r: gxVal(TYPES.length) + GX_CH })));
   if (sub === 'arx' && cat) {
@@ -3626,7 +3822,7 @@ function gxConfig() {
   const users = gxCard(
     admin && gxRow('Rols i permisos', 'Qui pot fer què', { ic: 'key', a: 'data-act="roles-open"' }),
     app && gxRow('Seccions i instruments', `${SECTIONS.length} seccions`, { ic: 'sec', a: gxGo('sec') }),
-    app && P('quo') && gxRow('Quotes', 'Marca-les totes com a pendents', { ic: 'eur', r: gxBtn('fee-reset', 'Reinicia', 'sm del') }));
+    '');
   const fn = gxCard(
     app && gxRow('Assistència', `Risc al ${pcn(c.maxFaltesPct)} de faltes`, { ic: 'check', a: gxGo('ass') }),
     app && gxRow('Calendari', 'Temporades, llocs i activitats', { ic: 'cal', a: gxGo('cal') }),
@@ -3703,17 +3899,29 @@ async function gxRestore(d) {
 /* ---------- Usuaris ---------- */
 const gxRoles = x => rolesOf(x).filter(r => r !== 'musician').sort((a, b) => roleOf(b).level - roleOf(a).level).map(r => roleOf(r).name).join(', ');
 const gxOff = x => x.active === false || !inSeasonU(x, seasonCurrent() || undefined);
+/** El cap de secció veu (no canvia) la quota dels músics de la seva secció. */
+const seeFee = x => canFee() || (!!x.section && hasRole(me(), 'leader') && x.section === me().section);
 const gxEur = (x, big) => hasFee(x) ? `<i class="gx-eur ${x.feePaid ? 'ok' : ''} ${big ? 'big' : ''}" role="img" aria-label="Quota ${x.feePaid ? 'pagada' : 'pendent'}">€</i>` : '';
+function userMore(x) {
+  if (!(hasRole(me(), 'board') || hasRole(me(), 'admin')) || !x.section) return '';
+  let h = '';
+  if (inCensus(x)) {
+    const st = userStats(x, doneSessions('all')), f = st.c.FJ + st.c.FNJ, pu = punctualityRate(st.c);
+    const risk = st.c.total > 0 && riskInfo(x, 'all');
+    h += `<div class="um-cap">Assistència${risk ? '<span class="um-risk">En risc</span>' : ''}</div>
+      <div class="um-tiles"><div class="${st.pct != null && attendanceTone(st.pct) === 'alert' ? 'a low' : 'a'}"><b>${pct(st.pct)}</b><span>Assistència</span></div><div class="p"><b>${pct(pu)}</b><span>Puntualitat</span></div><div class="f"><b>${st.c.total ? f : '—'}</b><span>${f === 1 ? 'Falta' : 'Faltes'}</span></div></div>`;
+  }
+  const rows = [];
+  if (isExempt(x)) rows.push(['Quota', 'Exempt' + (EXEMPT[x.id] ? ' · ' + esc(EXEMPT[x.id]) : '')]);
+  if (seasonsOn() && seasonList().length) rows.push(['Temporades', esc(seasonList().filter(t => inSeasonU(x, t)).map(t => t.id).join(', ') || 'Cap')]);
+  if (x.countsFrom) rows.push(['Compta des de', `${ddmm(x.countsFrom)}/${x.countsFrom.slice(0, 4)}`]);
+  if (rows.length) h += `<div class="um-rows">${rows.map(r => `<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>`;
+  return h;
+}
 function userView(x) {
   const staff = !x.section, roles = gxRoles(x), sec = SEC[x.section];
-  const seas = seasonsOn() ? seasonList().filter(t => inSeasonU(x, t)).map(t => t.id).sort() : [];
-  const kv = (k, v) => `<div class="gx-row gx-kv"><span>${k}</span><b>${v}</b></div>`;
-  sheet({ title: `<span class="gx-sr">${esc(x.name)}</span>`, cls: 'gx gx-view',
-    body: `<div class="gx-whoh"><h3>${esc(x.name)} ${gxEur(x, true)}</h3><p>${staff ? esc(roles) : esc([x.instrument, sec && sec.name].filter(Boolean).join(' · '))}</p>${!staff && roles ? `<em>${esc(roles)}</em>` : ''}</div>`
-      + gxCard(kv('Usuari', esc(x.username || '—')),
-        !staff && seas.length && kv(seas.length === 1 ? 'Temporada' : 'Temporades', esc(seas.length > 3 ? `${seas.length} temporades` : seas.join(', '))),
-        !staff && kv('Compta des de', x.countsFrom ? `${ddmm(x.countsFrom)}/${x.countsFrom.slice(0, 4)}` : 'La primera sessió'),
-        gxOff(x) && kv('Estat', 'Inactiu')),
+  sheet({ title: `${esc(x.name)} ${gxEur(x)}`, cls: 'gx gx-view ufx',
+    body: `<div class="gx-whoh uf">${x.username ? `<small>${esc(x.username)}</small>` : ''}<div class="uftags">${[!staff && x.instrument, ...(roles ? roles.split(', ') : []), gxOff(x) && 'Inactiu'].filter(Boolean).map(t => `<span${roles && roles.split(', ').includes(t) ? ' class="r"' : ''}>${esc(t)}</span>`).join('')}</div></div>${userMore(x)}`,
     foot: `<button class="btn" data-act="sheet-close">Tanca</button><button class="btn btn-primary" data-act="user-edit" data-uid="${x.id}">Edita</button>` });
 }
 function manageUsers() {
@@ -3811,17 +4019,6 @@ function typeSheet(name, typed) {
     save(); render(); typesSheet(); return false;
   };
 }
-function seasonManageSheet() {
-  if (!can.appConfig()) return;
-  const A = () => window.__MKSEA && window.__MKSEA.ready() ? window.__MKSEA : null;
-  gxList({ title: 'Temporades',
-    extra: '<button type="button" class="gx-btn wide" data-act="season-new">+ Nova temporada</button>',
-    items: () => { const L = seasonList(), a = A(), cur = seasonCurrent();
-      return [...new Set([...L.map(x => x.id), ...(a ? a.ids() : [])])].sort((x, y) => y.localeCompare(x)).map(id => { const x = L.find(y => y.id === id), dir = a ? a.dir(id) : '';
-        const state = x && !x.off ? (cur && cur.id === id ? 'Actual' : seasonState(x) === 'Tancada' ? 'Al calendari' : seasonState(x)) : 'Només a l’Arxiu';
-        return { key: id, name: id, sub: `${dir || 'Sense direcció'} · ${state}` }; }); },
-    open: id => { seasonEditSheet(id); const s = $('#sheet-root .sheet'); if (s) s.classList.add('gx'); } });
-}
 
 /* ---------- Catàlegs de l'Arxiu (les llistes de veritat) ---------- */
 function gxCats() { const r = arxAsk({ arxiu: 'cats' }); return r && r.ok ? r.cats : null; }
@@ -3894,36 +4091,307 @@ function arxImportSheet() {
 /* ---------- Temporades: gestió ---------- */
 const dayBefore = d => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() - 1); return isoDate(x); };
 const fmtFull = d => d && d >= '1000' ? fmtD(d, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+
+/* ---------- Temporades: visibilitat, còpia, quotes, assajos i resum ---------- */
+const VIS = { all: ['Tothom', 'Visible', 'v'], staff: ['Només Junta i direcció', 'Només Junta', 'j'], hidden: ['Amagada', 'Amagada', 'h'] };
+const visOf = x => (x && x.vis) || 'all';
+/** La temporada actual sempre és visible; les altres segons «Qui la veu». */
+function canSeeSeason(x) {
+  if (!x) return true; const c = seasonCurrent(); if (c && x.id === c.id) return true;
+  const v = visOf(x), u = me(); if (v === 'all') return true;
+  return v === 'staff' ? ['admin', 'board', 'director'].some(r => hasRole(u, r)) : hasRole(u, 'admin');
+}
+const seasonShort = x => x.id;
+function seasonManageSheet() {
+  if (!can.appConfig()) return;
+  const A = window.__MKSEA && window.__MKSEA.ready() ? window.__MKSEA : null, cur = seasonCurrent(), L = seasonList();
+  const ids = [...new Set([...L.map(x => x.id), ...(A ? A.ids() : [])])].sort((a, b) => b.localeCompare(a));
+  const row = id => { const x = L.find(y => y.id === id), cal = x && !x.off, n = cal ? allSessionsRaw().filter(s => seasonOfDate(s.date) === x).length : 0;
+    const sub = !cal ? 'No surt al calendari' : cur && cur.id === id ? 'Actual' : x.start > cur.start ? `En preparació · ${n} ${n === 1 ? 'sessió' : 'sessions'}` : 'Tancada';
+    const t = !cal ? ['Arxiu', 'h'] : [VIS[visOf(x)][1], VIS[visOf(x)][2]];
+    return `<button type="button" class="tm-row" data-act="season-edit" data-id="${esc(id)}"><span><b>${esc(id)}</b><small>${sub}</small></span><i class="tm-tag ${t[1]}">${t[0]}</i>${GX_CH}</button>`; };
+  sheet({ title: 'Temporades', cls: 'gx tm',
+    body: `<div class="tm-card">${ids.filter(i => L.some(x => x.id === i && !x.off)).map(row).join('')}</div>${ids.some(i => !L.some(x => x.id === i && !x.off)) ? `<details class="tm-det tm-old"><summary>Només a l’Arxiu (${ids.filter(i => !L.some(x => x.id === i && !x.off)).length})</summary><div class="tm-card">${ids.filter(i => !L.some(x => x.id === i && !x.off)).map(row).join('')}</div></details>` : ''}<button class="btn btn-primary tm-wide" data-act="season-new">+ Nova temporada</button><button class="btn s tm-wide" data-act="season-import">Importa una temporada</button>` });
+}
 function seasonEditSheet(id) {
   if (!can.appConfig()) return;
   const L = seasonList(), x = L.find(y => y.id === id), A = window.__MKSEA && window.__MKSEA.ready() ? window.__MKSEA : null, cur = seasonCurrent();
-  const isCur = !!x && !!cur && x.id === cur.id;
-  const inArx = !!A && A.ids().includes(id);
-  sheet({ title: 'Temporada ' + esc(id),
-    body: `<div class="fl">Nom<\/div><input class="inp" id="se-name" value="${esc(id)}" autocomplete="off">
-      <div class="fl" style="margin-top:14px">Direcció<\/div>${A ? A.field(A.dir(id)) : '<input class="inp" id="se-dir" disabled placeholder="Cal connexió amb l’Arxiu">'}
-      <label style="display:flex;align-items:center;gap:14px;min-height:56px;margin-top:14px;font-weight:700;cursor:pointer"><span style="flex:1">Mostra al calendari<span class="s13 muted" style="display:block;font-weight:400">${isCur ? 'És la temporada actual: sempre es mostra.' : 'Si no, només es veu a l’Arxiu. No s’esborra res.'}<\/span><\/span><input type="checkbox" id="se-cal" ${x && !x.off ? 'checked' : ''} ${isCur ? 'disabled' : ''} style="width:28px;height:28px;flex:none;accent-color:#0F2236"><\/label>
-      <div id="se-when" ${x && !x.off ? '' : 'hidden'}><div class="fl" style="margin-top:6px">Comença el dia<\/div><input class="inp" id="se-start" type="date" value="${esc(x ? x.start : id.slice(0, 4) + '-09-01')}"><\/div>
-      ${x && !isCur && !inArx ? '<button class="btn s" id="se-del" style="width:100%;margin-top:22px">Treu aquesta temporada<\/button>' : ''}`,
-    foot: `<span class="spacer"><\/span><button class="btn" data-act="season-manage">Enrere<\/button><button class="btn btn-primary" data-act="sheet-save">Desa<\/button>` });
-  const cal = $('#se-cal'); cal.addEventListener('change', () => { $('#se-when').hidden = !cal.checked; });
+  const isCur = !!x && !!cur && x.id === cur.id, off = !x || x.off, inArx = !!A && A.ids().includes(id);
+  const opt = (v, t, d) => `<label class="tm-opt"><input type="radio" name="se-vis" value="${v}" ${(off ? 'off' : visOf(x)) === v ? 'checked' : ''} ${isCur && v !== 'all' ? 'disabled' : ''}><span><b>${t}</b><small>${d}</small></span></label>`;
+  const n = off ? 0 : allSessionsRaw().filter(s => seasonOfDate(s.date) === x).length;
+  sheet({ title: 'Temporada ' + esc(id), cls: 'tm',
+    body: `<div class="fl">Qui la veu</div><div class="tm-card">${opt('all', 'Tothom', isCur ? 'És l’actual: sempre és visible.' : 'Surt al calendari i a les estadístiques.')}${opt('staff', 'Només Junta i direcció', 'En preparació.')}${opt('hidden', 'Amagada', 'Només la veu l’administrador.')}${off ? opt('off', 'Només a l’Arxiu', 'No surt al calendari.') : ''}</div>
+      ${off ? '' : `<div class="tm-acts"><button type="button" data-act="season-repeat" data-id="${esc(id)}"><b>Crea assajos</b><small>${n} ${n === 1 ? 'sessió' : 'sessions'} ara</small></button><button type="button" data-act="season-summary" data-id="${esc(id)}"><b>Resum</b><small>Xifres i PDF</small></button></div>
+      <div class="fl" style="margin-top:14px">Còpia d’aquesta temporada</div><div class="tm-two"><button type="button" class="btn s" data-act="season-export" data-id="${esc(id)}">Descarrega</button><button type="button" class="btn s" data-act="season-import">Importa</button></div>`}
+      <details class="tm-det"><summary>Nom, direcció i data d’inici</summary><div class="fl">Nom</div><input class="inp" id="se-name" value="${esc(id)}" autocomplete="off">
+      <div class="fl" style="margin-top:12px">Direcció</div>${A ? A.field(A.dir(id)) : '<input class="inp" id="se-dir" disabled placeholder="Cal connexió amb l’Arxiu">'}
+      <div class="fl" style="margin-top:12px">Comença el dia</div><input class="inp" id="se-start" type="date" value="${esc(x ? x.start : id.slice(0, 4) + '-09-01')}">
+      ${x && !isCur && !inArx ? '<button type="button" class="btn s" id="se-del" style="width:100%;margin-top:16px">Treu aquesta temporada</button>' : ''}</details>`,
+    foot: `<span class="spacer"></span><button class="btn" data-act="season-manage">Enrere</button><button class="btn btn-primary" data-act="sheet-save">Desa</button>` });
   const del = $('#se-del');
   if (del) del.addEventListener('click', () => { if (!del.dataset.sure) { del.dataset.sure = '1'; del.textContent = 'Toca un altre cop per treure-la'; return; } seasonRemove(id); });
   sheetSave = () => {
-    const name = $('#se-name').value.trim(), start = $('#se-start').value, on = cal.checked, dir = $('#se-dir').value.trim();
-    if (!name || (on && !start)) { toast('Posa un nom i una data.'); return false; }
+    const name = $('#se-name').value.trim(), start = $('#se-start').value, vis = ($('input[name="se-vis"]:checked') || {}).value || 'all', on = vis !== 'off', dir = $('#se-dir').value.trim();
+    if (!name || !start) { toast('Posa un nom i una data.'); return false; }
     if (name !== id && (L.some(y => y.id === name) || (A && A.ids().includes(name)))) { toast('Ja hi ha una temporada amb aquest nom.'); return false; }
-    if (on && L.some(y => y !== x && y.start === start)) { toast('Ja hi ha una temporada que comença aquest dia.'); return false; }
-    const show = on && !(x && !x.off);
+    if (on && L.some(y => y !== x && !y.off && y.start === start)) { toast('Ja hi ha una temporada que comença aquest dia.'); return false; }
     if (x) {
       if (ui.season === id) ui.season = on ? name : ''; if (ACC.season === id) ACC.season = name;
-      S.users.forEach(u => { if (Array.isArray(u.seasons)) u.seasons = u.seasons.map(v => v === id ? name : v); });
-      x.id = name; if (on) { x.start = start; delete x.off; } else x.off = true;
+      S.users.forEach(u => { if (Array.isArray(u.seasons)) u.seasons = u.seasons.map(v => v === id ? name : v); if (u.fees && id in u.fees && name !== id) { u.fees[name] = u.fees[id]; delete u.fees[id]; } });
+      x.id = name; if (on) { x.start = start; delete x.off; if (vis === 'all') delete x.vis; else x.vis = vis; } else x.off = true;
       S.config.seasons = S.config.seasons.slice(); save();
-    } else if (on) { S.config.seasons = [...(S.config.seasons || []), { id: name, start }]; save(); }
-    if (A) { A.set(id, name, dir); if (show) A.show(name); }
+    } else if (on) { S.config.seasons = [...(S.config.seasons || []), { id: name, start, ...(vis === 'all' ? {} : { vis }) }]; save(); }
+    if (A) { A.set(id, name, dir); if (on && off) A.show(name); }
     toast('Temporada actualitzada.'); return true;
   };
+}
+
+/* ----- Descarregar i importar una temporada (només afegeix o actualitza) ----- */
+function seasonData(id) {
+  const x = seasonList().find(y => y.id === id); if (!x) return null;
+  const sess = S.sessions.filter(s => seasonOfDate(s.date) === x), sids = new Set(sess.map(s => s.id));
+  const pids = new Set(sess.flatMap(s => s.projIds || [])), projects = S.projects.filter(p => pids.has(p.id) || projSeason(p) === x);
+  const attendance = Object.entries(S.attendance).filter(([k]) => sids.has(k.split('|')[0])).map(([k, v]) => ({ k, v, name: (userById(k.split('|')[1]) || {}).name || '' }));
+  return { kind: 'banda-temporada', version: 1, season: { id: x.id, start: x.start, ...(x.vis ? { vis: x.vis } : {}) }, projects, sessions: sess, attendance };
+}
+function seasonExport(id) {
+  const d = seasonData(id); if (!d) return;
+  const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 1)], { type: 'application/json' })); l.download = `temporada-${id}.json`;
+  document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 2000);
+  toast(`Descarregada: ${d.sessions.length} sessions i ${d.projects.length} projectes.`);
+}
+function seasonImportSheet() {
+  if (!can.appConfig()) return;
+  sheet({ title: 'Importa una temporada', cls: 'tm',
+    body: `<p class="muted" style="margin:0 0 12px">Tria un fitxer descarregat d’aquesta app. Abans de res veuràs què s’hi afegirà. No s’esborra res.</p><input class="inp" type="file" id="si-file" accept=".json,application/json"><div id="si-what"></div>`,
+    foot: `<span class="spacer"></span><button class="btn" data-act="season-manage">Enrere</button><button class="btn btn-primary" data-act="sheet-save" id="si-go" disabled>Importa</button>` });
+  let plan = null;
+  const draw = () => {
+    if (!plan) return;
+    const upd = $('#si-upd') && $('#si-upd').checked;
+    const line = (t, p) => `<div><span>${t}</span><b>${plural(p.add.length, 'nova', 'noves')}${p.chg.length ? ` · ${plural(p.chg.length, 'diferent', 'diferents')}` : ''}</b></div>`;
+    $('#si-what').innerHTML = `<div class="fl" style="margin-top:14px">Temporada ${esc(plan.season.id)}${plan.newSeason ? ' (nova, amagada als músics)' : ''}</div><div class="um-rows">${line('Projectes', plan.p)}${line('Sessions', plan.s)}${line('Marques de llista', plan.a)}${plan.skip ? `<div><span>De persones que no hi són</span><b>${plan.skip} saltades</b></div>` : ''}</div>
+      ${plan.p.chg.length + plan.s.chg.length + plan.a.chg.length ? `<label class="tm-check"><input type="checkbox" id="si-upd" ${upd ? 'checked' : ''}><span>Substitueix també les diferents per les del fitxer</span></label>` : ''}`;
+    $('#si-go').disabled = !(plan.newSeason || plan.p.add.length + plan.s.add.length + plan.a.add.length || (upd && plan.p.chg.length + plan.s.chg.length + plan.a.chg.length));
+    const c = $('#si-upd'); if (c) c.addEventListener('change', draw);
+  };
+  $('#si-file').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return; let d = null;
+    try { d = JSON.parse(await readText(f)); } catch {}
+    if (!d || d.kind !== 'banda-temporada' || !d.season || !Array.isArray(d.sessions)) { plan = null; $('#si-go').disabled = true; $('#si-what').innerHTML = '<p>Aquest fitxer no és una temporada d’aquesta app.</p>'; return; }
+    const split = (incoming, have) => { const add = [], chg = []; for (const r of incoming) { const o = have(r); if (!o) add.push(r); else if (stable(o) !== stable(r.v !== undefined ? r.v : r)) chg.push(r); } return { add, chg }; };
+    const att = (d.attendance || []).filter(r => userById(r.k.split('|')[1]));
+    plan = { season: d.season, newSeason: !seasonList().some(y => y.id === d.season.id), skip: (d.attendance || []).length - att.length,
+      p: split(d.projects || [], r => S.projects.find(y => y.id === r.id)), s: split(d.sessions, r => S.sessions.find(y => y.id === r.id)), a: split(att, r => S.attendance[r.k]) };
+    draw();
+  });
+  sheetSave = () => {
+    if (!plan) return false; const upd = $('#si-upd') && $('#si-upd').checked;
+    if (plan.newSeason) S.config.seasons = [...(S.config.seasons || []), { id: plan.season.id, start: plan.season.start, vis: 'hidden' }];
+    const merge = (list, p) => { p.add.forEach(r => list.push(r)); if (upd) p.chg.forEach(r => { const i = list.findIndex(y => y.id === r.id); if (i >= 0) list[i] = r; }); };
+    merge(S.projects, plan.p); merge(S.sessions, plan.s);
+    plan.a.add.concat(upd ? plan.a.chg : []).forEach(r => { S.attendance[r.k] = r.v; });
+    save(); toast('Temporada importada.'); return true;
+  };
+}
+
+/* ----- Quotes per temporada ----- */
+function feeOf(x, sid) {
+  const c = seasonCurrent(); if (!c || sid === c.id) return !!x.feePaid;
+  return !!(x.fees && x.fees[sid]);
+}
+function feeSet(x, sid, v) {
+  const c = seasonCurrent(); x.fees = { ...(x.fees || {}), [sid]: v }; if (!c || sid === c.id) x.feePaid = v;
+}
+const feeSeasons = () => seasonList().filter(x => !x.off && canSeeSeason(x));
+function quotesRow() {
+  const c = seasonCurrent(); if (!P('quo') || !c) return '';
+  const due = S.users.filter(x => x.section && x.active !== false && inSeasonU(x, c) && !isExempt(x) && !rolesOf(x).every(r => r === 'admin' || r === 'director'));
+  return '<div class="q-link">' + gxCard(gxRow('Quotes ' + esc(c.id), `${due.filter(x => feeOf(x, c.id)).length} de ${due.length} pagades`, { ic: 'eur', a: gxGo('quo') })) + '</div>';
+}
+function gxQuotes() {
+  const L = feeSeasons(), cur = seasonCurrent(), t = L.find(x => x.id === ui.qSea) || cur, sid = t ? t.id : '';
+  const all = S.users.filter(x => x.section && x.active !== false && inSeasonU(x, t) && !rolesOf(x).every(r => r === 'admin' || r === 'director'));
+  const due = all.filter(x => !isExempt(x)), paid = due.filter(x => feeOf(x, sid)).length, only = !!ui.qPend;
+  const row = x => `<div class="q-row"><span><b>${esc(x.name)}</b><small>${esc(x.instrument || '')}</small></span>${isExempt(x) ? '<i class="tm-tag h">Exempt</i>' : `<button type="button" class="q-eur ${feeOf(x, sid) ? 'ok' : ''}" data-act="q-fee" data-uid="${x.id}" data-sea="${esc(sid)}" aria-pressed="${feeOf(x, sid)}" aria-label="Quota de ${esc(x.name)}: ${feeOf(x, sid) ? 'pagada' : 'pendent'}"><i>€</i></button>`}</div>`;
+  const body = SECTIONS.map(sc => { const l = all.filter(x => x.section === sc.id && (!only || (!isExempt(x) && !feeOf(x, sid)))).sort(byInstrumentOrder(sc.id));
+    return l.length ? `<div class="gx-cap">${esc(sc.name)}</div><div class="tm-card">${l.map(row).join('')}</div>` : ''; }).join('');
+  return gxPage('Gestió', 'Quotes', `<div class="tm-chips">${L.map(x => `<button type="button" class="${x.id === sid ? 'on' : ''}" data-act="q-sea" data-id="${esc(x.id)}">${esc(x.id)}</button>`).join('')}</div>
+    <div class="q-big"><div><b>${paid}/${due.length}</b><span>pagades${all.length - due.length ? ` · ${all.length - due.length} exempts` : ''}</span></div><div class="sm-bar"><i style="width:${due.length ? Math.round(paid / due.length * 100) : 0}%"></i></div></div>
+    <div class="seg"><button class="${only ? '' : 'on'}" data-act="q-pend" data-v="">Totes</button><button class="${only ? 'on' : ''}" data-act="q-pend" data-v="1">Pendents (${due.length - paid})</button></div>${body || '<p class="muted">No en queda cap de pendent.</p>'}`);
+}
+
+/* ----- Festius (calculats per a qualsevol any) ----- */
+function easter(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31); return new Date(y, mo - 1, ((h + l - 7 * m + 114) % 31) + 1, 12); }
+const HOL = {};
+function holidaysOf(y) {
+  if (HOL[y]) return HOL[y];
+  const H = { '01-01': 'Cap d’Any', '01-06': 'Reis', '05-01': 'Dia del Treball', '06-24': 'Sant Joan', '08-15': 'L’Assumpció', '09-11': 'La Diada', '10-12': 'Festa Nacional', '11-01': 'Tots Sants', '12-06': 'La Constitució', '12-08': 'La Puríssima', '12-25': 'Nadal', '12-26': 'Sant Esteve' };
+  const r = {}; Object.entries(H).forEach(([k, v]) => r[y + '-' + k] = v);
+  const move = n => { const d = easter(y); d.setDate(d.getDate() + n); return isoDate(d); };
+  r[move(-3)] = 'Dijous Sant (Terrassa)'; r[move(-2)] = 'Divendres Sant'; r[move(1)] = 'Dilluns de Pasqua';
+  const fm = new Date(y, 6, 1, 12); while (fm.getDay() !== 1) fm.setDate(fm.getDate() + 1); r[isoDate(fm)] = 'Dilluns de Festa Major';
+  return HOL[y] = r;
+}
+const holidayName = d => holidaysOf(+d.slice(0, 4))[d] || '';
+
+/* ----- Crear els assajos de cop ----- */
+function seasonRepeatSheet(id) {
+  if (!can.sessions()) return;
+  const t = seasonList().find(x => x.id === id) || seasonCurrent(); if (!t) return;
+  const [a, b] = seasonSpan(t), y2 = +t.start.slice(0, 4) + 1;
+  const from0 = a > TODAY ? a : TODAY, to0 = b < y2 + '-06-30' ? b : y2 + '-06-30';
+  const projects = S.projects.filter(p => { const s = projSeason(p); return s && s.id === t.id; });
+  const st = { wd: new Set([5]), man: {}, month: from0.slice(0, 7) };
+  sheet({ title: 'Crea els assajos', cls: 'tm cr',
+    body: `<div class="fl">Quin dia</div><div class="tm-chips" id="cr-wd">${['dl', 'dt', 'dc', 'dj', 'dv', 'ds', 'dg'].map((n, i) => `<button type="button" data-wd="${(i + 1) % 7}" class="${i === 4 ? 'on' : ''}">${n}</button>`).join('')}</div>
+      <div class="tm-two"><label><span class="fl">Inici</span><input class="inp" type="time" id="cr-time" value="21:30"></label><label><span class="fl">Final</span><input class="inp" type="time" id="cr-end" value="23:30"></label>
+        <label class="w"><span class="fl">Des del</span><input class="inp" type="date" id="cr-from" value="${from0}" min="${a}" max="${b}"></label><label class="w"><span class="fl">Fins al</span><input class="inp" type="date" id="cr-to" value="${to0}" min="${a}" max="${b}"></label></div>
+      <label><span class="fl">Ubicació</span><select class="inp" id="cr-place"><option value="">Sense especificar</option>${(S.config.places || []).map(p => `<option ${p === 'Aula 0P2' ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select></label>
+      <label><span class="fl">Projecte</span><select class="inp" id="cr-proj"><option value="">Segons les dates de cada projecte</option>${projects.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}<option value="new">Nou: «Assajos ${esc(t.id)}»</option></select></label>
+      <div class="fl" style="margin-top:14px">Toca un dia per treure’l o posar-lo</div><div class="cr-cal" id="cr-cal"></div><p class="s13 muted" id="cr-note"></p>`,
+    foot: `<span class="spacer"></span><button class="btn" data-act="sheet-close">Cancel·la</button><button class="btn btn-primary" data-act="sheet-save" id="cr-go">Crea</button>` });
+  const val = q => $(q).value;
+  const taken = d => S.sessions.some(s => s.date === d);
+  const inRange = d => d >= val('#cr-from') && d <= val('#cr-to') && d >= a && d <= b;
+  const on = d => !taken(d) && (d in st.man ? st.man[d] : inRange(d) && st.wd.has(parseISO(d).getDay()) && !holidayName(d));
+  const projFor = d => { const v = val('#cr-proj'); if (v) return v; const p = projects.find(p => { const r = projRange(p); return r && d >= (p.from || r.a) && d <= (p.to || r.b); }); return p ? p.id : ''; };
+  const picked = () => { const out = []; const d = parseISO(a); d.setHours(12); for (let i = 0; i < 400 && isoDate(d) <= b; i++) { const k = isoDate(d); if (on(k)) out.push(k); d.setDate(d.getDate() + 1); } return out; };
+  const draw = () => {
+    const [y, m] = st.month.split('-').map(Number), first = (new Date(y, m - 1, 1, 12).getDay() + 6) % 7, len = new Date(y, m, 0).getDate();
+    let cells = ''; const hol = [];
+    for (let i = 0; i < first; i++) cells += '<span></span>';
+    for (let n = 1; n <= len; n++) {
+      const k = `${st.month}-${pad(n)}`, h = holidayName(k), sel = on(k), used = taken(k), out = k < a || k > b;
+      if (h) hol.push(`${n} · ${h}`);
+      cells += `<button type="button" data-day="${k}" class="${sel ? 's' : ''} ${h && !sel ? 'x' : ''} ${used ? 'u' : ''} ${sel && !projFor(k) ? 'np' : ''}" ${used || out ? 'disabled' : ''} aria-pressed="${sel}">${n}</button>`;
+    }
+    const title = capz(new Intl.DateTimeFormat('ca-ES', { month: 'long', year: 'numeric' }).format(new Date(y, m - 1, 1, 12)).replace(/ del? /, ' '));
+    $('#cr-cal').innerHTML = `<div class="cr-top"><button type="button" data-mv="-1" aria-label="Mes anterior" ${st.month <= a.slice(0, 7) ? 'disabled' : ''}>${ico('l', 20)}</button><b>${title}</b><button type="button" data-mv="1" aria-label="Mes següent" ${st.month >= b.slice(0, 7) ? 'disabled' : ''}>${ico('r', 20)}</button></div>
+      <div class="cr-days">${['dl', 'dt', 'dc', 'dj', 'dv', 'ds', 'dg'].map(n => `<i>${n}</i>`).join('')}${cells}</div>
+      <div class="cr-leg"><span><i class="s"></i>Assaig nou</span><span><i class="x"></i>Festiu</span><span><i class="u"></i>Ja hi ha sessió</span></div>${hol.length ? `<div class="cr-hol">${hol.map(esc).join('<br>')}</div>` : ''}`;
+    const L = picked(), np = L.filter(d => !projFor(d)).length, n = L.length - np;
+    $('#cr-go').textContent = `Crea ${n} ${n === 1 ? 'assaig' : 'assajos'}`; $('#cr-go').disabled = !n;
+    $('#cr-note').textContent = np ? `${np} ${np === 1 ? 'dia marcat amb vora taronja no té' : 'dies marcats amb vora taronja no tenen'} cap projecte i no es crearan. Tria un projecte a dalt.` : 'Festius: Catalunya i Terrassa. Revisa’ls, sobretot el dilluns de Festa Major.';
+  };
+  $('#cr-wd').addEventListener('click', e => { const x = e.target.closest('[data-wd]'); if (!x) return; const w = +x.dataset.wd; st.wd.has(w) ? st.wd.delete(w) : st.wd.add(w); x.classList.toggle('on', st.wd.has(w)); st.man = {}; draw(); });
+  $('#cr-cal').addEventListener('click', e => { const mv = e.target.closest('[data-mv]'); if (mv) { const [y, m] = st.month.split('-').map(Number); st.month = isoDate(new Date(y, m - 1 + +mv.dataset.mv, 1, 12)).slice(0, 7); draw(); return; }
+    const d = e.target.closest('[data-day]'); if (!d || d.disabled) return; st.man[d.dataset.day] = !on(d.dataset.day); draw(); });
+  ['#cr-from', '#cr-to', '#cr-proj'].forEach(q => $(q).addEventListener('change', () => { if (q === '#cr-from') st.month = val(q).slice(0, 7) || st.month; draw(); }));
+  draw();
+  sheetSave = () => {
+    const time = val('#cr-time'), end = val('#cr-end'), place = val('#cr-place');
+    if (badTimes(time, end)) { toast('El final ha de ser després de l’inici'); return false; }
+    let L = picked().filter(projFor); if (!L.length) return false;
+    let pid = val('#cr-proj');
+    if (pid === 'new') { pid = newId(); S.projects.push({ id: pid, name: 'Assajos ' + t.id, color: PROJECT_COLORS[1].v, from: L[0], to: L[L.length - 1], repertoire: '', excludedIds: [], info: '' }); }
+    L.forEach(d => S.sessions.push({ id: newId(), projIds: [pid || projFor(d)], date: d, time, end, type: 'Assaig', place, note: '' }));
+    save(); toast(`${L.length} ${L.length === 1 ? 'assaig creat' : 'assajos creats'}.`); return true;
+  };
+}
+
+/* ----- Resum de temporada ----- */
+const SUM = { tab: 'gen', pdfCom: false };
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+function summaryData(id) {
+  const t = seasonList().find(x => x.id === id); if (!t) return null;
+  const all = allSessionsRaw().filter(s => seasonOfDate(s.date) === t);
+  const people = S.users.filter(u => u.section && perm(u, 'cens') > 0 && inSeasonU(u, t) && activeIn(u, t));
+  const count = (sessions, who = people) => { const c = emptyCounts(); for (const s of sessions) for (const u of who) { if (excludedFrom(s, u) || beforeStart(s, u)) continue; const mk = mark(s.id, u.id); if (!mk) continue; c[mk.s]++; c.total++; } return c; };
+  const done = all.filter(s => sessionIsDone(s) && count([s]).total);
+  const reh = done.filter(isRehearsalType), perf = all.filter(isPerf);
+  const mins = s => { if (!s.time || !s.end) return 0; const m = v => +v.slice(0, 2) * 60 + +v.slice(3, 5); return (m(s.end) - m(s.time) + 1440) % 1440; };
+  return { t, all, done, reh, perf, people, count, hours: Math.round(reh.reduce((n, s) => n + mins(s), 0) / 60) };
+}
+/** `part`: gen, sec, pro o com. El PDF les encadena totes. */
+function summaryHTML(id, part = 'gen') {
+  const d = summaryData(id); if (!d) return '';
+  const { t, all, done, reh, perf, people, count } = d, c = count(done), att = rate(c), pu = punctualityRate(c), ju = justifiedRate(c);
+  const cap = s => `<h3 class="sm-cap">${s}</h3>`;
+  const tile = (v, n) => `<div><b>${v}</b><span>${n}</span></div>`;
+    const falts = (k, n) => n ? Math.round((k.FJ + k.FNJ) / n) : '—';
+  const tops = (l, best) => { if (!l.length) return []; const v = Math.round(best(...l.map(x => x[1])) * 100); return l.filter(x => Math.round(x[1] * 100) === v); };
+  const short = s => fmtD(s.date, { day: 'numeric', month: 'short' });
+  const low = v => v != null && attendanceTone(v) === 'alert';
+  const noData = '<p class="muted sm-empty">Encara no s’ha passat llista en aquesta temporada.</p>';
+
+  if (part === 'gen') {
+    const L = seasonList(), prev = L[L.indexOf(t) + 1], pd = prev && !prev.off ? summaryData(prev.id) : null, pAtt = pd && pd.done.length ? rate(pd.count(pd.done)) : null;
+    const delta = att != null && pAtt != null ? Math.round(att * 100) - Math.round(pAtt * 100) : null;
+    let h = `<div class="sm-duo"><div class="a ${low(att) ? 'low' : ''}"><span>Assistència</span><b>${pct(att)}</b><small>${delta != null ? `${delta > 0 ? '+' : ''}${delta} punts respecte ${esc(prev.id)}` : `mínim ${100 - (S.config.maxFaltesPct ?? 25)}%`}</small></div><div class="p"><span>Puntualitat</span><b>${pct(pu)}</b><small>arriben a l’hora</small></div></div>
+      <div class="sm-tiles five">${tile(all.filter(isRehearsalType).length, 'Assajos')}${tile(perf.length, 'Actuacions')}${tile(d.hours + ' h', 'Hores d’assaig')}${tile(people.length, 'Músics')}${tile(falts(c, done.length), 'Mitjana de faltes')}</div>`;
+    if (!done.length) return h + noData;
+    const rows = [['P', 'Venen a l’hora', '#1F7A50'], ['R', 'Arriben tard', '#2B6CB8'], ['FJ', 'Falta justificada', '#E2AE12'], ['FNJ', 'Falta sense justificar', '#B3323B']];
+    const tot = c.P + c.R + c.FJ + c.FNJ || 1, conv = Math.round(tot / done.length);
+    // enters que sumin el total: els decimals més grans s’arrodoneixen amunt
+    const raw = rows.map(([k]) => c[k] / done.length), ints = raw.map(Math.floor);
+    raw.map((v, i) => [v - ints[i], i]).sort((a, b) => b[0] - a[0]).slice(0, Math.max(0, conv - ints.reduce((a, b) => a + b, 0))).forEach(([, i]) => ints[i]++);
+    h += cap('Estadístiques d’un assaig') + `<div class="sm-card"><p class="sm-lead">De <b>${conv}</b> músics convocats:</p><div class="sm-stack">${rows.map(([k, , col]) => `<i style="width:${c[k] / tot * 100}%;background:${col}"></i>`).join('')}</div>${rows.map(([, n, col], i) => `<div class="sm-key"><i style="background:${col}"></i><b>${ints[i]}</b><span>${n}</span></div>`).join('')}</div>`;
+    const secs = SECTIONS.map(sc => [sc.name, rate(count(done, people.filter(u => u.section === sc.id)))]).filter(x => x[1] != null).sort((a, b) => a[1] - b[1]);
+    const past = all.filter(s => s.date < TODAY && !done.includes(s)).length;
+    const r = reh.map(s => [s, rate(count([s]))]).filter(x => x[1] != null);
+    const line = (n, sub, v, red) => `<div class="sm-proj"><span><b>${n}</b><small>${sub}</small></span><strong class="${red ? 'red' : ''}">${v}</strong></div>`;
+    const worst = tops(secs, Math.min), hi = tops(r, Math.max), lo = tops(r, Math.min);
+    const dates = l => l.length === 1 ? capz(longDate(l[0][0].date)) : `${l.length} assajos: ${l.map(x => short(x[0])).join(', ')}`;
+    h += cap('Estadístiques de la temporada') + `<div class="sm-card">${worst.length ? line('Secció amb menys assistència', worst.map(x => esc(x[0])).join(', '), pct(worst[0][1]), low(worst[0][1])) : ''}${r.length > 1 ? line('Assaig amb més assistència', dates(hi), pct(hi[0][1])) + line('Assaig amb menys assistència', dates(lo), pct(lo[0][1]), low(lo[0][1])) : ''}${past ? line('Llistes sense passar', 'Sessions que ja han passat', past, true) : ''}</div>`;
+    return h;
+  }
+  if (part === 'sec') {
+    if (!done.length) return noData;
+    const l = SECTIONS.map(sc => [sc.name, count(done, people.filter(u => u.section === sc.id))]).filter(x => x[1].total).map(([n, k]) => ({ n, k, a: rate(k), p: punctualityRate(k) }));
+    const best = (key, title, cls) => { const t = tops(l.filter(x => x[key] != null).map(x => [x.n, x[key]]), Math.max); return t.length ? `<div class="${cls}"><span>${title}</span><b>${t.map(x => esc(x[0])).join(', ')}</b><small>${pct(t[0][1])}</small></div>` : ''; };
+    return `<div class="sm-duo sm-best">${best('a', 'Més assistència', 'a')}${best('p', 'Més puntual', 'p')}</div>
+      <div class="sm-card"><table class="sm-tab"><thead><tr><th>Secció</th><th>Assist.</th><th>Puntual.</th><th>Faltes<small>per assaig</small></th></tr></thead><tbody>${l.slice().sort((x, y) => (y.a || 0) - (x.a || 0)).map(x => `<tr><td>${esc(x.n)}</td><td class="${low(x.a) ? 'red' : ''}">${pct(x.a)}</td><td>${pct(x.p)}</td><td>${falts(x.k, done.length)}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  if (part === 'pro') {
+    const projs = S.projects.filter(p => all.some(s => (s.projIds || []).includes(p.id)) || (projSeason(p) || {}).id === t.id);
+    if (!projs.length) return '<p class="muted sm-empty">Encara no hi ha cap projecte.</p>';
+    return projs.map(p => { const ps = all.filter(s => (s.projIds || []).includes(p.id)), pdn = done.filter(s => (s.projIds || []).includes(p.id)), k = count(pdn), v = pdn.length ? rate(k) : null, r = projRange(p);
+      const works = [...new Set(ps.flatMap(s => (s.rep || []).map(x => x.name)))];
+      return `<div class="sm-card sm-box sm-pj" style="--c:${esc(p.color)}"><div class="smh"><b>${esc(p.name)}</b>${pdn.length ? `<strong>${pct(v)}<small>assistència</small></strong>` : ''}</div><small>${r ? `${ddmm(r.a)} – ${ddmm(r.b)}` : ''}</small>
+        ${pdn.length ? `<div class="smf"><span><b>${pct(punctualityRate(k))}</b>puntualitat</span><span><b>${falts(k, pdn.length)}</b>faltes per assaig</span></div>` : '<div class="smf"><span>Encara no ha començat a passar-se llista.</span></div>'}${works.length ? `<details class="tm-det"><summary>${plural(works.length, 'obra', 'obres')}</summary><ul>${works.map(w => `<li>${esc(w)}</li>`).join('')}</ul></details>` : ''}</div>`; }).join('');
+  }
+  let h = '';
+  if (P('com')) {
+    const [a, b] = seasonSpan(t), mv = ACC.movs.filter(m => !m.voided && !m.pending && m.date >= a && m.date <= b);
+    const sum = (l, f) => l.filter(f || (() => true)).reduce((n, m) => n + m.amount, 0), inc = l => sum(l, m => m.amount > 0), out = l => sum(l, m => m.amount < 0);
+    const money = (v, cls) => `<strong class="${cls || (v < 0 ? 'red' : 'grn')}">${v > 0 ? '+' : ''}${accEur(v)}</strong>`;
+    if (!ACC.ready && !mv.length) return h + '<p class="muted sm-empty">Carregant els comptes…</p>';
+    h += cap('Comptes de la temporada') + `<div class="sm-trio"><div><span>Ingressos</span>${money(inc(mv), 'grn')}</div><div><span>Despeses</span>${money(out(mv), 'red')}</div><div><span>Resultat</span>${money(sum(mv))}</div></div>`;
+    const group = key => { const g = {}; mv.forEach(m => { (g[key(m)] = g[key(m)] || []).push(m); }); return Object.entries(g).sort((x, y) => sum(x[1]) - sum(y[1])); };
+    const byP = group(m => m.proj || '');
+    if (byP.length) h += cap('Per projecte') + byP.map(([pid, l]) => { const p = pid ? anyProj(pid) : null;
+      return `<div class="sm-card sm-box sm-pj" style="--c:${esc(p ? p.color : '#B8C3D1')}"><details class="tm-det"><summary><span class="smh"><b>${esc(p ? p.name : 'Sense projecte')}</b><small>${inc(l) ? '+' + accEur(inc(l)) : 'Sense ingressos'} · ${out(l) ? accEur(out(l)) : 'sense despeses'}</small></span>${money(sum(l))}</summary>${l.slice().sort((x, y) => y.date.localeCompare(x.date)).map(m => `<div class="sm-proj"><span><b>${esc(m.concept)}</b><small>${ddmm(m.date)} · ${esc(m.type || '')}</small></span>${money(m.amount)}</div>`).join('')}</details></div>`; }).join('');
+    const byT = group(m => m.type || 'Sense tipus');
+    if (byT.length) h += cap('Per tipus') + `<div class="sm-card">${byT.map(([n, l]) => `<div class="sm-proj"><span><b>${esc(n)}</b><small>${plural(l.length, 'moviment', 'moviments')}</small></span>${money(sum(l))}</div>`).join('')}</div>`;
+    if (!mv.length) h += '<p class="muted sm-empty">No hi ha moviments en aquestes dates.</p>';
+  }
+  return h;
+}
+const SM_TABS = () => [['gen', 'General'], ['sec', 'Seccions'], ['pro', 'Projectes'], ...(P('com') ? [['com', 'Comptes']] : [])];
+function seasonSummarySheet(id) {
+  if (!(P('st') >= 2 || can.appConfig())) return;
+  const t = seasonList().find(x => x.id === id) || seasonCurrent(); if (!t) return;
+  if (!SM_TABS().some(x => x[0] === SUM.tab)) SUM.tab = 'gen';
+  const tabs = `<div class="seg sm-seg" role="tablist">${SM_TABS().map(([k, n]) => `<button class="${SUM.tab === k ? 'on' : ''}" data-act="sum-tab" data-k="${k}" data-id="${esc(t.id)}" role="tab" aria-selected="${SUM.tab === k}">${n}</button>`).join('')}</div>`;
+  const inPdf = SUM.tab === 'com' ? `<label class="tm-check"><input type="checkbox" id="sm-pdfc" ${SUM.pdfCom ? 'checked' : ''}><span>Inclou els comptes al PDF</span></label>` : '';
+  const open = $('#sheet-root .sheet.sm');
+  const html = tabs + summaryHTML(t.id, SUM.tab) + inPdf;
+  if (open) open.querySelector('.bd').innerHTML = html, open.querySelector('.bd').scrollTop = 0;
+  else sheet({ title: 'Resum ' + esc(t.id), cls: 'tm sm', body: html,
+    foot: `<button class="btn" data-act="sheet-close">Tanca</button><button class="btn btn-primary" data-act="sum-pdf" data-id="${esc(t.id)}">Desa en PDF</button>` });
+  const x = $('#sm-pdfc'); if (x) x.addEventListener('change', () => { SUM.pdfCom = x.checked; });
+  if (SUM.tab === 'com' && P('com') && !ACC.ready) accLoad().then(() => { if (ACC.ready && SUM.tab === 'com' && $('#sheet-root .sheet.sm')) seasonSummarySheet(t.id); });
+}
+function summaryPrint(id) {
+  let r = $('#print-root'); if (!r) { r = document.createElement('div'); r.id = 'print-root'; document.body.appendChild(r); }
+  const parts = SM_TABS().filter(([k]) => k !== 'com' || SUM.pdfCom);
+  r.innerHTML = `<h1>${esc(S.config.name || 'Banda de Terrassa')}</h1><h2>Resum de la temporada ${esc(id)}</h2>${parts.map(([k, n]) => (k === 'gen' || k === 'com' ? '' : `<h3 class="sm-part">${n}</h3>`) + summaryHTML(id, k)).join('')}`;
+  r.querySelectorAll('details').forEach(x => x.open = true);
+  document.body.classList.add('printing');
+  const end = () => { document.body.classList.remove('printing'); window.removeEventListener('afterprint', end); };
+  window.addEventListener('afterprint', end);
+  setTimeout(() => window.print(), 60);
 }
 /*ARXCAT-END*/
 /*ROLS-BEGIN*/
@@ -4145,6 +4613,21 @@ function addAppSheet() {
 
 /* ================= Sheets ================= */
 
+const resetBtn = x => `<button type="button" class="gx-btn u-reset" data-act="reset-pass" data-uid="${x.id}">Restableix la contrasenya a 1234</button>`;
+async function resetPass(el) {
+  const x = userById(el.dataset.uid); if (!x || !can.reset(x)) return;
+  if (!confirm(`Vols restablir la contrasenya de ${x.name} a 1234? Quan entri n'haurà de triar una de nova.`)) return;
+  el.disabled = true;
+  let ok = false;
+  try {
+    const r = await sb.rpc('app_reset_password', { p_token: TOKEN, p_user_id: x.id });
+    ok = !r.error && r.data === true;
+    if (r.error && errMsg(r.error).includes('sessio_caducada')) return sessionExpired();
+  } catch (e) { console.warn(e); }
+  el.disabled = false;
+  if (ok) { const w = document.getElementById('u-pass'); if (w) w.value = ''; }
+  toast(ok ? 'Contrasenya restablerta a 1234' : 'No s\'ha pogut restablir la contrasenya');
+}
 function userSheet(x) {
   const isNew = !x.id;
   const editCred = isNew ? can.createUsers() : can.credentials(x);
@@ -4168,22 +4651,22 @@ function userSheet(x) {
   const hasSea = seasonsOn() && seasonList().length && P('fit') >= 2;
   const actiu = editActive && !(seasonsOn() && seasonList().length);
   sheet({
-    title: isNew ? 'Nou usuari' : esc(x.name), cls: 'gx gx-tall',
+    title: isNew ? 'Nou usuari' : esc(x.name) + (editRoles ? '' : `<span class="hroles">${roleBadges(x)}</span>`), cls: 'gx gx-tall',
     body: `${gxCap('Dades')}<div class="gx-card gx-pad"><div class="field"><span>Nom i cognoms</span><input class="inp" id="u-name" value="${esc(x.name || '')}" ${P('fit') || isNew ? '' : 'disabled'}></div>
       ${editSection ? `<div class="field" id="u-sec-wrap" ${staffOnly ? 'hidden' : ''}><span>Secció</span><div class="pickers" id="u-sec">
         ${SECTIONS.map(s => `<button type="button" class="pick" data-sec="${s.id}" aria-pressed="${x.section === s.id}">${s.name}</button>`).join('')}</div></div>
       <div class="field" id="u-inst-wrap" ${staffOnly ? 'hidden' : ''}><span>Instrument(s)</span>${picks}</div>
       <div class="field" id="u-staff-note" ${staffOnly ? '' : 'hidden'}><small class="muted">Aquest càrrec no pertany a cap secció.</small></div>` : ''}
-      ${editInstOnly ? `<div class="field" id="u-inst-wrap"><span>Instrument(s)</span>${picks}<small>La secció no es pot canviar des d'aquí.</small></div>` : ''}</div>
-      ${gxCap('Rols')}<div class="gx-card gx-pad">${editRoles ? `<div class="pickers" id="u-roles">
-        ${Object.entries(ROLES).filter(([k]) => k !== 'admin' || hasRole(me(), 'admin')).sort((a, b) => (a[0] === 'admin') - (b[0] === 'admin')).map(([k, v]) => `<button type="button" class="pick" data-role="${k}" aria-pressed="${rolesOf(x).includes(k)}">${esc(v.name)}</button>`).join('')}</div>`
-        : `<div>${roleBadges(x)}</div>`}</div>
+      ${editInstOnly ? `<div class="field" id="u-inst-wrap"><span>Instrument(s)</span>${picks}</div>` : ''}</div>
+      ${editRoles ? `${gxCap('Rols')}<div class="gx-card gx-pad"><div class="pickers" id="u-roles">
+        ${Object.entries(ROLES).filter(([k]) => k !== 'admin' || hasRole(me(), 'admin')).sort((a, b) => (a[0] === 'admin') - (b[0] === 'admin')).map(([k, v]) => `<button type="button" class="pick" data-role="${k}" aria-pressed="${rolesOf(x).includes(k)}">${esc(v.name)}</button>`).join('')}</div></div>` : ''}
       <div id="u-part" ${staffOnly && !actiu ? 'hidden' : ''}>${gxCap('Participació')}<div class="gx-card gx-pad">
       <div class="field" id="u-from-wrap" ${staffOnly ? 'hidden' : ''}><span>Compta l'assistència des de</span>
         <select class="inp" id="u-from" ${canStart ? '' : 'disabled'}>${startOpts}</select>
         <small id="u-from-hint" class="muted"></small></div>
       ${hasSea ? `<div class="field" id="u-sea-wrap" ${staffOnly ? 'hidden' : ''}><span>Temporades</span><div class="pickers" id="u-sea">
         ${seasonList().map(t => `<button type="button" class="pick" data-sea="${esc(t.id)}" aria-pressed="${isNew ? t === seasonCurrent() : inSeasonU(x, t)}">${esc(t.id)}</button>`).join('')}</div></div>` : ''}
+      ${!hasSea && !staffOnly && !isNew && seasonsOn() && seasonList().length ? `<div class="field" id="u-sea-ro"><span>Temporades</span><div class="uftags ro">${seasonList().filter(t => inSeasonU(x, t)).map(t => `<span>${esc(t.id)}</span>`).join('') || '<span>Cap</span>'}</div></div>` : ''}
       ${actiu ? `<div class="toggle-row"><span><b>Actiu</b><br><span class="muted" style="font-size:12.5px">Els inactius no surten a les llistes ni poden entrar</span></span>
         <label class="switch"><input type="checkbox" id="u-active" ${x.active !== false ? 'checked' : ''}><span></span></label></div>` : ''}</div></div>
       ${editCred ? `${gxCap('Accés')}<div class="gx-card gx-pad">
@@ -4191,11 +4674,11 @@ function userSheet(x) {
         <div class="field"><span>Contrasenya</span><div id="u-pass-wrap">${isNew
           ? passField('u-pass', undefined, '1234')
           : `<div style="display:flex;gap:8px;align-items:center"><input class="inp" value="••••••••" disabled aria-label="Contrasenya amagada" style="flex:1;min-width:0;letter-spacing:3px;color:var(--muted)"><button type="button" class="gx-btn sm" data-act="unlock-pass">Canvia</button></div>`}</div>
-          ${isNew ? '' : '<small class="muted">Es manté igual tret que la canviïs expressament.</small>'}</div></div>`
-        : ''}
-      ${canFee() ? `<div id="u-quota" ${staffOnly ? 'hidden' : ''}>${gxCap('Quota')}<div class="gx-card gx-pad"><div class="toggle-row" id="u-fee-wrap" ${staffOnly || isExempt(x) ? 'hidden' : ''}><span><b>Quota pagada</b><br><span class="muted" style="font-size:12.5px">Només ho veuen la Junta i l'administració</span></span>
+          ${isNew ? '' : '<small class="muted">Es manté igual tret que la canviïs expressament.</small>'}</div>${!isNew && can.reset(x) ? resetBtn(x) : ''}</div>`
+        : !isNew && can.reset(x) ? `${gxCap('Accés')}<div class="gx-card gx-pad"><div class="field"><span>Usuari</span><input class="inp" value="${esc(x.username || '')}" disabled></div>${resetBtn(x)}</div>` : ''}
+      ${canFee() ? `<div id="u-quota" ${staffOnly ? 'hidden' : ''}>${gxCap('Quota')}<div class="gx-card gx-pad"><div class="toggle-row" id="u-fee-wrap" ${staffOnly || isExempt(x) ? 'hidden' : ''}><span><b>Quota pagada</b></span>
         <label class="switch"><input type="checkbox" id="u-fee" ${x.feePaid ? 'checked' : ''}><span></span></label></div>
-      <div class="toggle-row" id="u-ex-wrap" ${staffOnly ? 'hidden' : ''}><span><b>Exempt de quota</b><br><span class="muted" style="font-size:12.5px">No surt el € al seu nom. Cal explicar-ne el motiu.</span></span>
+      <div class="toggle-row" id="u-ex-wrap" ${staffOnly ? 'hidden' : ''}><span><b>Exempt de quota</b></span>
         <label class="switch"><input type="checkbox" id="u-ex" ${isExempt(x) ? 'checked' : ''}><span></span></label></div>
       <div class="field" id="u-exn-wrap" ${isExempt(x) && !staffOnly ? '' : 'hidden'}><span>Motiu de l’exempció</span><input class="inp" id="u-exn" maxlength="140" value="${esc(EXEMPT[x.id] || '')}" placeholder="Ex.: membre honorari, beca, acord amb la Junta…"></div></div></div>` : ''}
       ${canDel ? `<button type="button" class="gx-btn wide del" data-act="del-user" data-uid="${x.id}">Arxiva l’usuari</button>` : ''}`,
@@ -4813,7 +5296,7 @@ function sessionSheet(s, pid, st) {
     box.innerHTML = !(r.call || r.sound) ? '' : `<div>
         ${r.call ? `<div class="field"><span>Convocatòria</span><input class="inp" type="time" id="s-call" value="${esc(ext.call)}"></div>` : ''}
         ${r.sound ? `<div class="field"><span>Prova de so</span><input class="inp" type="time" id="s-sound" value="${esc(ext.sound)}"></div>` : ''}</div>
-      ${r.call ? `<div class="field" id="s-cplace-wrap" ${ext.call ? '' : 'hidden'}><span>Ubicació de la convocatòria</span><select class="inp" id="s-cplace"><option value="" ${!ext.cplace ? 'selected' : ''}>El mateix que la sessió</option>${pl.map(p => `<option value="${esc(p)}" ${ext.cplace === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select></div>` : ''}
+      ${r.call ? `<div class="field" id="s-cplace-wrap" ${ext.call ? '' : 'hidden'}><span>Ubicació convocatòria</span><select class="inp" id="s-cplace"><option value="" ${!ext.cplace ? 'selected' : ''}>El mateix que la sessió</option>${pl.map(p => `<option value="${esc(p)}" ${ext.cplace === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select></div>` : ''}
 `;
     enhanceFields(box);
     const cw = $('#s-cplace-wrap'), cin = $('#s-call');
@@ -4867,7 +5350,7 @@ function repeatSheet(pid) {
       <div class="row2"><div class="field"><span>Inici</span><input class="inp" type="time" id="r-time" value="21:30"></div>
         <div class="field"><span>Fi</span><input class="inp" type="time" id="r-end" value="00:00"></div></div>
       <div class="field"><span>Dates que es crearan</span><div class="pickers" id="r-dates" style="max-height:220px;overflow:auto"></div>
-        <small>Toca una data per treure-la. Els festius de data fixa surten desmarcats; Setmana Santa i els festius locals els has de treure tu.</small></div>
+        <small>Toca una data per treure-la. Els festius de Catalunya i Terrassa surten desmarcats.</small></div>
       <div class="field"><span>Ubicació</span><select class="inp" id="r-place">
         <option value="">Sense especificar</option>
         ${(S.config.places || []).map(pl => `<option value="${esc(pl)}" ${pl === 'Aula 0P2' ? 'selected' : ''}>${esc(pl)}</option>`).join('')}</select></div>`,
@@ -5604,7 +6087,8 @@ document.addEventListener('click', async e => {
     case 'copy-feed': { try { await navigator.clipboard.writeText(CALENDAR_FEED_URL); toast('Enllaç copiat'); } catch { const i = $('#sheet-root input[readonly]'); if (i) { i.select(); } toast('Selecciona l’enllaç i copia’l'); } return; }
 
     /* assistència (llista) */
-    case 'llista-mode': ui.llistaMode = el.dataset.id; ui.rollSec = null; save(); render(); return;
+    case 'llista-mode': { const y = ($('#view .scroll') || {}).scrollTop || 0; ui.llistaMode = el.dataset.id; ui.rollSec = null; save(); render();
+      const v = $('#view .scroll'); if (v && y) { const miss = y + v.clientHeight - v.scrollHeight; if (miss > 0) v.insertAdjacentHTML('beforeend', '<div aria-hidden="true" style="height:' + Math.ceil(miss) + 'px"></div>'); v.scrollTop = y; } return; }
     case 'sess-prev': case 'sess-next': {
       const list = allSessions(); const i = list.findIndex(s => s.id === (cur && cur.id));
       const j = a === 'sess-prev' ? i - 1 : i + 1;
@@ -5672,6 +6156,16 @@ document.addEventListener('click', async e => {
     case 'season-edit': return seasonEditSheet(el.dataset.id);
     case 'edit-rep': { const p = S.projects.find(x => x.id === el.dataset.pid); if (!p) return; projSheet({ ...p }); const t = $('.sheet .ptabs [data-tp="r"]'); if (t) t.click(); return; }
     case 'pick-season': return seasonPickSheet();
+    case 'season-repeat': return seasonRepeatSheet(el.dataset.id);
+    case 'season-summary': return seasonSummarySheet(el.dataset.id);
+    case 'season-export': return seasonExport(el.dataset.id);
+    case 'season-import': return seasonImportSheet();
+    case 'sum-tab': SUM.tab = el.dataset.k; return seasonSummarySheet(el.dataset.id);
+    case 'sum-pdf': return summaryPrint(el.dataset.id);
+    case 'q-sea': ui.qSea = el.dataset.id; render(); return;
+    case 'q-pend': ui.qPend = !!el.dataset.v; render(); return;
+    case 'q-fee': { const x = userById(el.dataset.uid); if (!x || !canFee()) return; const sid = el.dataset.sea, v = !feeOf(x, sid); feeSet(x, sid, v); save(); render();
+      toast(`Quota ${sid} de ${x.name}: ${v ? 'pagada' : 'pendent'}.`); return; }
     case 'season-go': ui.season = el.dataset.id; ACC.season = el.dataset.id; ui.calProj = 'all'; ui.statsProj = 'all'; closeSheet(); render(); return;
     case 'season-new': return seasonNewSheet();
     case 'season-create': return seasonCreate();
@@ -5702,7 +6196,7 @@ document.addEventListener('click', async e => {
     case 'fee-reset': return feeResetSheet();
     case 'fee': {
       const x = userById(el.dataset.uid); if (!x || !canFee() || typeof x.feePaid !== 'boolean') return;
-      x.feePaid = !x.feePaid; save(); render();
+      x.feePaid = !x.feePaid; if (seasonCurrent()) x.fees = { ...(x.fees || {}), [seasonCurrent().id]: x.feePaid }; save(); render();
       toast(`Quota de ${x.name}: ${x.feePaid ? 'pagada' : 'pendent'}.`, { undo: () => { const y = userById(x.id); if (y) { y.feePaid = !y.feePaid; save(); render(); } } }); return;
     }
     case 'new-user': return userSheet({ section: el.dataset.sec || '', roles: ['musician'], active: true, feePaid: false });
@@ -5786,6 +6280,7 @@ document.addEventListener('click', async e => {
     /* fulls */
     case 'change-password': return changePasswordSheet(false);
     case 'notif': return notifSheet();
+    case 'reset-pass': { resetPass(el); return; }
     case 'unlock-pass': {
       const wrap = document.getElementById('u-pass-wrap'); if (!wrap) return;
       wrap.innerHTML = passField('u-pass', 'Estableix-ne una de nova', '');
