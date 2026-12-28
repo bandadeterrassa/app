@@ -1,7 +1,7 @@
 /* Service worker: notificacions push + memòria cau de l'aplicació per obrir-la sense connexió.
    Les dades (Supabase) no passen per aquí: l'app en desa una còpia local pròpia. */
-const CACHE = 'bt-shell-v1';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'favicon-32.png', 'apple-touch-icon.png'];
+const CACHE = 'bt-shell-v2';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icones/icon-192.png', 'icones/icon-512.png', 'icones/favicon-32.png', 'icones/apple-touch-icon.png'];
 const EXTRA = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js'];
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
@@ -46,7 +46,7 @@ self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { title: 'Banda de Terrassa', body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.title || 'Banda de Terrassa', {
-    body: d.body || '', icon: 'icon-192.png', badge: 'favicon-32.png', tag: d.tag || undefined,
+    body: d.body || '', icon: 'icones/icon-192.png', badge: 'icones/favicon-32.png', tag: d.tag || undefined,
     data: { url: d.url || './' }
   }));
 });

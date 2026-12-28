@@ -8,7 +8,7 @@ App de la banda: assistència, calendari, arxiu de partitures i comptes.
 - `index.html`: tota l'app
 - `sw.js`: avisos i funcionament sense connexió
 - `manifest.webmanifest`: nom i icones en instal·lar-la
-- Imatges `.png` i `favicon.ico`: la icona de l'app
+- `icones/`: les imatges de la icona
 - `.github/workflows/`: evita que Supabase s'aturi (no tocar)
 
 ## Com actualitzar l'app
