@@ -1209,6 +1209,10 @@ button.kcard>.set:active,.kcard>button:active{background:#F3F5F8}
 .scard .xpre{display:flex;flex-direction:column;align-items:stretch;gap:5px}
 .scard .xpre .xchip{display:flex!important;width:100%;box-sizing:border-box;flex-direction:row!important;flex-wrap:wrap;align-items:center!important;column-gap:6px!important}
 .scard .xpre .xpl::before{content:"·";margin-right:6px;color:#8796AC}
+.scard .xpre{align-items:flex-start!important}
+.scard .xpre .xpl::before{content:none!important}
+.scard .xpre .xchip{column-gap:10px!important}
+.scard .xpre .xchip{display:inline-flex!important;width:auto!important;max-width:100%!important}
 #sheet-root .gx-whoh.uf{padding-bottom:14px}#sheet-root .gx-whoh.uf small{display:block;margin-top:3px;font-size:13px;color:#5F6F84}
 #sheet-root .ufc{background:#fff;border-radius:20px;padding:0 16px}
 #sheet-root .ufr{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;font-size:15px}
@@ -1498,6 +1502,7 @@ button.kcard>.set:active,.kcard>button:active{background:#F3F5F8}
 #view .lgrid .seccard .savis,#view .lgrid:not(.aslist) .seccard .savis,#view .lgrid.aslist .seccard .savis{position:absolute!important;left:0!important;right:auto!important;top:12px!important;bottom:12px!important;width:6px!important;height:auto!important;transform:none!important;padding:0!important;margin:0!important;border-radius:0 6px 6px 0!important;background:#C73878!important;font-size:0!important;gap:0!important}
 #view .lgrid .seccard .savis i{display:none!important}
 #view .lgrid:not(.aslist) .seccard .savis{left:16px!important;right:16px!important;top:0!important;bottom:auto!important;width:auto!important;height:6px!important;border-radius:0 0 6px 6px!important}
+#view .lgrid .seccard .savis{display:none!important}
 #sheet-root .sheet.sm{height:calc(100% - 60px)!important;max-height:calc(100% - 60px)!important}
 #sheet-root .sheet.sm>.bd{flex:1;min-height:0;overflow-y:auto}
 @media (min-width:900px){#sheet-root .sheet.sm{height:calc(100% - 96px)!important;max-height:calc(100% - 96px)!important}}
