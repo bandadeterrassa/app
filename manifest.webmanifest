@@ -1,7 +1,7 @@
 {
   "name": "Banda de Terrassa",
   "short_name": "Banda Terrassa",
-  "description": "Gestió d'assistència, absències i projectes de la Banda de Terrassa.",
+  "description": "Assajos, repertori i assistència de la Banda de Terrassa.",
   "lang": "ca",
   "start_url": "./",
   "scope": "./",
