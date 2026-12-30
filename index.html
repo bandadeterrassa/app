@@ -1641,11 +1641,10 @@ input.inp.accamt{font-family:var(--serif);font-size:38px!important;line-height:1
 :is(.scard,.blk,.stile,button.set,.hf .tap):not(:disabled):active{scale:.985;transition-duration:var(--mv-fast)}
 .sheet:focus{outline:none}
 #sheet-ghost,#sheet-ghost *{pointer-events:none!important;animation:none!important}
-#view .scroll.mv-in{animation:fd var(--mv-base) cubic-bezier(0,0,.58,1)}
 @media (prefers-reduced-motion:reduce){
   .btn,.circ,.circb,.chip,.scard,.blk,.stile,button.set,.hf .tap,.backbtn,.backpill,#tabbar .t{transition:opacity var(--mv-fast) ease-out!important}
   :is(.btn,.circ,.circb,.chip,.backbtn,.backpill,#tabbar .t,.scard,.blk,.stile,button.set,.hf .tap):active{scale:none!important;opacity:.7}
-  :is(#sheet-root) .dim,:is(#sheet-root) .sheet,#toast-root .toast,#view .scroll.mv-in{animation:fd var(--mv-base) ease-out!important}
+  :is(#sheet-root) .dim,:is(#sheet-root) .sheet,#toast-root .toast{animation:fd var(--mv-base) ease-out!important}
 }
 </style>
 </head>
@@ -3209,7 +3208,6 @@ function render() {
   $('#app').classList.toggle('notabs', !tabs); $('#app').classList.toggle('inzone', !!(u && ui.tab === 'perfil' && ui.zone));
   tabbar.innerHTML = tabs ? tabbarHTML(u) : ''; tabbar.style.display = tabs ? '' : 'none';
   const s2 = $('#view .scroll'); if (s2 && scrollMem[key] != null) s2.scrollTop = scrollMem[key];
-  if (s2 && lastKey && lastKey !== key) { s2.classList.add('mv-in'); s2.dataset.feel = 'page'; }
   lastKey = key; spaceDots(view);
   if (ui.scrollTo) { const t = ui.scrollTo === 'fj' ? $('#fj-block') : null; ui.scrollTo = null; if (t) scrollInto(t, 'start'); }
   arxSync();
@@ -3442,16 +3440,31 @@ function cDragTo(dx) {
   }
   pane.style.transform = `translateX(${dx}px)`; g.style.transform = `translateX(${dx + dir * (pane.offsetWidth + 20)}px)`;
 }
-function cSlide(els, xs) {   // anima cada element fins a la seva posició
+let cTimer = null, cMoving = false;
+/** Durada segons el que queda de camí i la velocitat del dit (px/ms): un cop ràpid acaba abans. */
+const cTime = (dist, v) => Math.round(Math.min(320, Math.max(180, v > 0.05 ? Math.abs(dist) * 4.5 / v : 260)));
+function cSlide(els, xs, ms, done) {   // anima cada element fins a la seva posició
+  clearTimeout(cTimer); cMoving = true;
   if (els[0]) void els[0].offsetWidth;
-  els.forEach((e, n) => { e.style.transition = 'transform .2s cubic-bezier(.22,.9,.3,1)'; e.style.transform = `translateX(${xs[n]}px)`; });
+  els.forEach((e, n) => { e.style.transition = `transform ${ms}ms cubic-bezier(.22,1,.36,1)`; e.style.transform = `translateX(${xs[n]}px)`; });
+  cTimer = setTimeout(() => { cMoving = false; done(); }, ms + 20);
+}
+/** Para el lliscament on és i diu a quina distància havia quedat la secció. */
+function cCatch() {
+  clearTimeout(cTimer); cMoving = false;
+  const pane = $('#view .cpane'); if (!pane) return 0;
+  const x = new DOMMatrixReadOnly(getComputedStyle(pane).transform).m41;
+  pane.style.transition = 'none'; pane.style.transform = `translateX(${x}px)`;
+  const g = $('#view .cghost'); if (g) g.remove();
+  return x;
 }
 /** Canvia de secció: la tria es veu a l'instant i el desplaçament va per darrere, sense fer esperar. */
-function cGo(to, dir, dx = 0) {
+function cGo(to, dir, dx = 0, v = 0) {
   const wrap = $('#view .cwrap'); if (!wrap) return;
   const ids = cIds(), a = ids.indexOf(ui.cSec), b = (to + ids.length) % ids.length;
   if (a === b) return;
   dir = dir || (to > a ? 1 : -1);
+  clearTimeout(cTimer); cMoving = false;
   const old = $('#view .cpane'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const out = old && !still ? old.cloneNode(true) : null;
   const sc = $('#view .scroll'), y = sc.scrollTop, top = wrap.offsetTop - 84, y2 = y > top ? top : y;   // si ja ets avall, la secció nova comença des de dalt
@@ -3464,8 +3477,7 @@ function cGo(to, dir, dx = 0) {
   out.style.top = (s2.scrollTop - y) + 'px'; out.style.maxHeight = 'none';
   stage.appendChild(out);
   out.style.transform = `translateX(${dx}px)`; pane.style.transform = `translateX(${dx + dir * w}px)`;
-  cSlide([out, pane], [-dir * w, 0]);
-  setTimeout(() => { out.remove(); pane.style.transform = ''; pane.style.transition = ''; }, 210);
+  cSlide([out, pane], [-dir * w, 0], cTime(w - Math.abs(dx), v), () => { out.remove(); pane.style.transform = ''; pane.style.transition = ''; });
 }
 /** Fons sòlid a la fila de comptadors quan queda fixada a dalt; amb més de 6 seccions, la tria sempre es veu. */
 function cStuck() {
@@ -3481,23 +3493,37 @@ function cStuck() {
 }
 { let drag = null, moved = false;
   const release = cancel => {
-    const d = drag; drag = null; if (!d || !d.on) return;
-    moved = true; setTimeout(() => { moved = false; }, 50);
-    if (!cancel && Math.abs(d.dx) > 55) { const dir = d.dx < 0 ? 1 : -1; cGo(cIds().indexOf(ui.cSec) + dir, dir, d.dx); return; }
+    const d = drag; drag = null; if (!d) return;
+    if (!d.on && !d.caught) return;
+    if (d.on) { moved = true; setTimeout(() => { moved = false; }, 50); }
+    // velocitat dels darrers 100 ms (amb signe)
+    const now = performance.now(), past = d.trail.find(p => now - p.t < 100);
+    const v = past && now > past.t ? (d.dx - past.dx) / (now - past.t) : 0;
+    // segon cop ràpid mentre la secció encara llisca: passa a la següent
+    if (!cancel && d.caught && d.on && v * d.dx < 0 && Math.abs(v) > 0.4 && Math.abs(d.dx - d.base) > 20) {
+      const dir = v < 0 ? 1 : -1; cGo(cIds().indexOf(ui.cSec) + dir, dir, d.dx, Math.abs(v)); return;
+    }
+    const same = v * d.dx > 0, back = !same && Math.abs(v) > 0.3;
+    if (!cancel && !back && (Math.abs(d.dx) > 55 || (same && Math.abs(v) > 0.4 && Math.abs(d.dx) > 20))) {
+      const dir = d.dx < 0 ? 1 : -1; cGo(cIds().indexOf(ui.cSec) + dir, dir, d.dx, Math.abs(v)); return;
+    }
     const pane = $('#view .cpane'), g = $('#view .cghost'); if (!pane) return;
-    cSlide(g ? [pane, g] : [pane], g ? [0, Number(g.dataset.dir) * (pane.offsetWidth + 20)] : [0]);
-    setTimeout(() => { if (g && !drag) g.remove(); pane.style.transition = ''; }, 210);
+    const done = () => { if (g) g.remove(); pane.style.transition = ''; pane.style.transform = ''; };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+    cSlide(g ? [pane, g] : [pane], g ? [0, Number(g.dataset.dir) * (pane.offsetWidth + 20)] : [0], cTime(d.dx, Math.abs(v)), done);
   };
   document.addEventListener('pointerdown', e => {
     const t = e.target; drag = null; moved = false;
     if (!(t.closest && t.closest('#view .cstage')) || t.closest('input,textarea')) return;
-    drag = { x: e.clientX, y: e.clientY, on: false, dx: 0 };
+    drag = { x: e.clientX, y: e.clientY, on: false, dx: 0, base: 0, trail: [] };
+    if (cMoving) { drag.base = drag.dx = cCatch(); drag.caught = true; if (drag.base) cDragTo(drag.base); }
   });
   document.addEventListener('pointermove', e => {
     if (!drag) return;
-    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (!drag.on) { if (!(Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.3)) return; drag.on = true; const p = $('#view .cpane'); if (p) p.style.transition = 'none'; }
-    drag.dx = dx; cDragTo(dx);
+    const mx = e.clientX - drag.x, my = e.clientY - drag.y;
+    if (!drag.on) { if (!(Math.abs(mx) > 8 && Math.abs(mx) > Math.abs(my) * 1.3)) return; drag.on = true; const p = $('#view .cpane'); if (p) p.style.transition = 'none'; }
+    drag.dx = drag.base + mx; drag.trail.push({ t: performance.now(), dx: drag.dx }); if (drag.trail.length > 12) drag.trail.shift();
+    cDragTo(drag.dx);
   });
   document.addEventListener('pointerup', () => release(false));
   document.addEventListener('pointercancel', () => release(true));
