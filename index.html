@@ -2149,7 +2149,7 @@ const statsScope = () => { const u = me(); if (!u) return 'none'; return P('st')
 const seasonsOn = () => TOKEN === 'prova' || Array.isArray(S.config.seasons);
 const seasonList = () => (seasonsOn() && Array.isArray(S.config.seasons) ? S.config.seasons.slice() : []).filter(x => x.start >= '1000').sort((a, b) => b.start.localeCompare(a.start));   // la més nova primer
 // l'actual la decideix la data d'avui: l'última que ja ha començat
-const seasonCurrent = () => { const L = seasonList(); return L.find(x => x.start <= TODAY) || L[L.length - 1] || null; };
+const seasonCurrent = () => { const all = seasonList(), on = all.filter(x => !x.off), L = on.length ? on : all; return L.find(x => x.start <= TODAY) || L[L.length - 1] || null; };
 // una data fora de totes les temporades no és de cap: no surt al calendari
 const seasonOfDate = d => seasonList().find(x => x.start <= d && d < seasonEnd(x)) || null;
 const seasonSel = () => seasonList().find(x => x.id === ui.season) || seasonCurrent();
@@ -2193,7 +2193,7 @@ const projLabel = p => S.projects.some(x => x.id !== p.id && sameName(x.name, p.
 // En una sessió només s'ofereixen els projectes de la temporada de la seva data
 const sesProjects = (date, chosen) => { const t = date && seasonOfDate(date); return t ? S.projects.filter(p => (projSeason(p) || {}).id === t.id || (chosen && chosen.has(p.id))) : pickProjects(chosen); };
 const projPick = (p, chosen) => `<button type="button" class="pick" data-pid="${p.id}" aria-pressed="${chosen.has(p.id)}"><span class="pdot" style="background:${esc(p.color)}"></span>${esc(projLabel(p))}</button>`;
-const pickProjects = chosen => { const c = seasonCurrent(); return c ? S.projects.filter(p => { const t = projSeason(p); return (t && (t.start >= c.start || t === seasonSel())) || (chosen && chosen.has(p.id)); }) : S.projects; };
+const pickProjects = chosen => { const c = seasonCurrent(); return c ? S.projects.filter(p => { const t = projSeason(p); return (t && !t.off && (t.start >= c.start || t === seasonSel())) || (chosen && chosen.has(p.id)); }) : S.projects; };
 const seasonNameOf = d => { const y = +d.slice(0, 4) - (+d.slice(5, 7) < 8 ? 1 : 0); return y + '-' + String(y + 1).slice(2); };
 /** Data proposada: l'1 de setembre del curs actual; si ja hi ha una temporada d'aquest curs, el següent. */
 const nextSeasonStart = () => { const L = seasonList(); let y = +seasonNameOf(TODAY).slice(0, 4); while (L.some(x => x.start >= '1000' && seasonNameOf(x.start) === y + '-' + String(y + 1).slice(2))) y++; return y + '-09-01'; };
@@ -4452,6 +4452,7 @@ const visOf = x => (x && x.vis) || 'all';
 /** La temporada actual sempre és visible; les altres segons «Qui la veu». */
 function canSeeSeason(x) {
   if (!x) return true; const c = seasonCurrent(); if (c && x.id === c.id) return true;
+  if (x.off) return false;
   const v = visOf(x), u = me(); if (v === 'all') return true;
   return v === 'staff' ? ['admin', 'board', 'director'].some(r => hasRole(u, r)) : hasRole(u, 'admin');
 }
@@ -4472,9 +4473,9 @@ function seasonEditSheet(id) {
   const L = seasonList(), x = L.find(y => y.id === id), A = window.__MKSEA && window.__MKSEA.ready() ? window.__MKSEA : null, cur = seasonCurrent();
   const isCur = !!x && !!cur && x.id === cur.id, off = !x || x.off, inArx = !!A && A.ids().includes(id);
   const opt = (v, t, d) => `<label class="tm-opt"><input type="radio" name="se-vis" value="${v}" ${(off ? 'off' : visOf(x)) === v ? 'checked' : ''} ${isCur && v !== 'all' ? 'disabled' : ''}><span><b>${t}</b><small>${d}</small></span></label>`;
-  const n = off ? 0 : allSessionsRaw().filter(s => seasonOfDate(s.date) === x).length;
+  const n = off ? 0 : allSessionsRaw().filter(s => seasonOfDate(s.date) === x).length, n0 = n;
   sheet({ title: 'Temporada ' + esc(id), cls: 'tm',
-    body: `<div class="fl">Qui la veu</div><div class="tm-card">${opt('all', 'Tothom', isCur ? 'És l’actual: sempre és visible.' : 'Surt al calendari i a les estadístiques.')}${opt('staff', 'Només Junta i direcció', 'En preparació.')}${opt('hidden', 'Amagada', 'Només la veu l’administrador.')}${off ? opt('off', 'Només a l’Arxiu', 'No surt al calendari.') : ''}</div>
+    body: `<div class="fl">Qui la veu</div><div class="tm-card">${opt('all', 'Tothom', isCur ? 'És l’actual: sempre és visible.' : 'Surt al calendari i a les estadístiques.')}${opt('staff', 'Només Junta i direcció', 'En preparació.')}${opt('hidden', 'Amagada', 'Només la veu l’administrador.')}${off || perm(me(), 'arx') > 0 ? opt('off', 'Només a l’Arxiu', isCur ? 'No es pot: és l’actual.' : n0 ? `No surt al calendari. ${n0 === 1 ? 'La sessió es guarda' : `Les ${n0} sessions es guarden`}.` : 'No surt al calendari.') : ''}</div>
       ${off ? '' : `<div class="tm-acts"><button type="button" data-act="season-repeat" data-id="${esc(id)}"><b>Crea assajos</b><small>${n} ${n === 1 ? 'sessió' : 'sessions'} ara</small></button><button type="button" data-act="season-summary" data-id="${esc(id)}"><b>Resum</b><small>Xifres i PDF</small></button></div>
       <div class="fl" style="margin-top:14px">Còpia d’aquesta temporada</div><div class="tm-two"><button type="button" class="btn s" data-act="season-export" data-id="${esc(id)}">Descarrega</button><button type="button" class="btn s" data-act="season-import">Importa</button></div>`}
       <details class="tm-det"><summary>Nom, direcció i data d’inici</summary><div class="fl">Nom</div><input class="inp" id="se-name" value="${esc(id)}" autocomplete="off">
@@ -4495,7 +4496,7 @@ function seasonEditSheet(id) {
       x.id = name; if (on) { x.start = start; delete x.off; if (vis === 'all') delete x.vis; else x.vis = vis; } else x.off = true;
       S.config.seasons = S.config.seasons.slice(); save();
     } else if (on) { S.config.seasons = [...(S.config.seasons || []), { id: name, start, ...(vis === 'all' ? {} : { vis }) }]; save(); }
-    if (A) { A.set(id, name, dir); if (on && off) A.show(name); }
+    if (A) { A.set(id, name, dir, !on); if (on && off) A.show(name); }
     return true;
   };
 }
