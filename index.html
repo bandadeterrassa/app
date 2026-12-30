@@ -57,10 +57,12 @@ input::-webkit-caps-lock-indicator{display:none!important}
 .ctabs.many{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.ctabs.many::-webkit-scrollbar{display:none}.ctabs.many .ctab{flex:0 0 calc((100% - 30px)/6.4)}
 .ctab{flex:1;min-width:0;border:1.5px solid #C5CFDB;background:#fff;border-radius:14px;padding:8px 0;color:#102A43;cursor:pointer;font-family:inherit;touch-action:manipulation}
 .ctab b{display:block;font-size:15px;font-variant-numeric:tabular-nums}.ctab span{display:block;font-size:11px;font-weight:700;opacity:.65}
-.ctab.ok{border-color:#102A43}.ctab.on{background:#102A43;border-color:#102A43;color:#fff}.ctab.on b{color:#fff}
+.ctab.on{background:#102A43;border-color:#102A43;color:#fff}.ctab.on b{color:#fff}
 .cbar.stuck{margin:0 -20px;padding:0 20px;box-shadow:0 6px 12px -8px rgba(16,42,67,.35)}.cbar.stuck::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:140px;background:#EDF0F4}
 .cstage{position:relative;overflow-x:clip;margin:0 -20px;padding:0 20px;-webkit-user-select:none;user-select:none}
-.cpane{position:relative;z-index:2;touch-action:pan-y;min-height:calc(100vh - 330px);min-height:calc(100dvh - 330px);margin-bottom:10px}
+.cpane{position:relative;z-index:2;touch-action:pan-y;margin-bottom:10px}
+/* L'espai per no saltar en canviar de secció va al final de la pantalla, no entre la llista i els punts. */
+.cfill:has(.cstage){min-height:calc(100vh - 190px);min-height:calc(100dvh - 190px)}
 .cghost{position:absolute;top:0;left:20px;right:20px;max-height:100%;overflow:hidden;pointer-events:none;z-index:1}
 .chead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:10px 4px 8px}.chead h2{font-size:20px;color:#102A43;margin:0}.chead span{font-size:13px;font-weight:700;color:#627388;white-space:nowrap}
 .cdots{position:sticky;bottom:0;width:max-content;margin:0 auto 12px;z-index:9;display:flex;gap:7px;padding:8px 12px;border-radius:99px;background:#fff;box-shadow:0 2px 10px rgba(16,42,67,.18);pointer-events:none}
@@ -1297,7 +1299,8 @@ button.kcard>.set:active,.kcard>button:active{background:#F3F5F8}
 @media (max-width:699px){
 #app #arxiu-layer{z-index:auto!important;transform:none!important}
 #app #tabbar{z-index:30!important}
-#app:has(#arxiu-layer .sheet-bg,#arxiu-layer .page) .tb{visibility:hidden}
+/* La capçalera no s'amaga: els fulls i fitxes emergents hi passen per sobre i l'enfosqueixen. */
+@media (max-width:699px){#app #arxiu-layer .sheet-bg>.sheet{max-height:calc(100% - env(safe-area-inset-top,0px) - 72px)}}
 }
 /* punt d'avís de les seccions: més petit */
 #view .seccard .sf i{width:12px!important;height:12px!important;border-width:2px!important;box-shadow:none!important;top:-4px!important;right:-3px!important}
@@ -1578,6 +1581,10 @@ button.btn[style*="height:40px"]{height:44px!important}
 #arxiu-layer[hidden]{display:none}
 @media (min-width:700px){#arxiu-layer{left:var(--sbw)}}
 #app:has(#arxiu-layer:not([hidden])):not(:has(#arxiu-layer .sheet-bg,#arxiu-layer .page)) .tb{z-index:60}
+/* Rànquing obert des de Configuració: només el full, i al darrere es veu Configuració. */
+#app #arxiu-layer.arx-over{visibility:hidden;background:transparent!important;left:0;z-index:70!important}
+@media (max-width:699px){#app #arxiu-layer.arx-over{z-index:auto!important}}
+#arxiu-layer.arx-over :is(.sheet-bg,.page,.avj){visibility:visible}
 @media (max-width:699px){#arxiu-layer #arx-scroll{padding-top:calc(env(safe-area-inset-top,0px) + 74px)}}
 .backpill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 12px;border-radius:22px;border:1.5px solid var(--rule);background:#fff;color:var(--ink)}
 .backpill:active{background:#EEF1F5}
@@ -2748,9 +2755,11 @@ function arxMsg(m) {
   else if (m.arxiu === 'works') arxWorks(m.works, m.projArx);
   else if (m.arxiu === 'dump') ARX_DUMP = m;
   else if (m.arxiu === 'help') helpSheet();
+  else if (m.arxiu === 'back' && arx.over) { arx.over = false; arx.goto = null; arxSync(); }
   else if (m.arxiu === 'back') { ui.zone = null; if (arx.from) { ui.tab = arx.from; arx.from = null; } else if (hasMore(me())) ui.tab = 'mes'; render(); if (arx.draft) { const d = arx.draft; arx.draft = null; projSheet(d); const t = $('.sheet .ptabs [data-tp="r"]'); if (t) t.click(); } }
   else if (m.arxiu === 'login') {
     if (arx.layer) { arx.layer.remove(); arx.layer = null; arx.ready = false; arx.token = null; }
+    arx.over = false;
     toast(m.err || 'Arxiu sense connexió.');
     arx.failAt = Date.now(); render();
   }
@@ -2762,14 +2771,17 @@ function arxGo(screen) {
 }
 function arxSync() {
   const u = me(), ok = !!(u && arxOK(u));
-  const want = ok && ui.tab === 'perfil' && ui.zone === 'arxiu';
+  const inZone = ui.tab === 'perfil' && ui.zone === 'arxiu';
+  if (inZone || !ok) arx.over = false;
+  const want = ok && (inZone || arx.over);
   if (!ok) { if (arx.layer) arx.layer.hidden = true; return; }
   const demo = TOKEN === 'prova', ses = demo ? { token: 'prova', caduca: '2099-01-01' } : arxSession();
   /* L'Arxiu es prepara en segon pla encara que no s'hi sigui: en obrir-lo ja és tot a punt. */
   if (ses && (arx.layer || !arx.failAt || Date.now() - arx.failAt > 10000)) arxEnsure(demo, ses);
   if (!want) { if (arx.layer) arx.layer.hidden = true; return; }
-  if (!ses) return;
+  if (!ses) { arx.over = false; return; }
   if (!arx.layer) return;
+  arx.layer.classList.toggle('arx-over', !!arx.over);
   const wasH = arx.layer.hidden; arx.layer.hidden = false; if (wasH) requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
   if (arx.goto && arx.ready && window.__ARX_IN) { window.__ARX_IN({ arxiu: 'goto', screen: arx.goto }); arx.goto = null; }
 }
@@ -3408,7 +3420,7 @@ function viewRoll() {
     return `<button class="seccard" data-act="open-sec" data-sec="${x.id}" aria-label="${esc(x.name)}: ${d} de ${k.total} marcats${p ? '. Avisos pendents' : ''}"><span class="si" aria-hidden="true"><span class="sk">${x.id==='FL' ? 'FL<small> + OB</small>' : esc(x.id)}</span><span class="sn">${esc(x.name.replace(/ \+ (.)/, (m,c)=>' i '+c.toLowerCase()))}</span></span><span class="sr"><span class="sf">${d}/${k.total}${k.none === 0 ? ico('chk', 16) : ''}</span></span>${p ? `<span class="savis" title="${p} ${p === 1 ? 'avís' : 'avisos'}"><i aria-hidden="true"></i>${p > 1 ? p : ''}</span>` : ''}</button>`;
   }).join('') + '</div>';
   if (wide()) return bar + cols(box + edit, grid + fjBlock, 'eq');
-  return bar + box + swipeC(cur, secs) + edit + fjBlock;
+  return bar + box + '<div class="cfill">' + swipeC(cur, secs) + edit + fjBlock + '</div>';
   return bar + box + grid + edit + fjBlock;
 }
 /* ---------- Llista al mòbil: una secció per pantalla, amb swipe ---------- */
@@ -6873,7 +6885,7 @@ document.addEventListener('click', async e => {
     case 'ext-cal': return extCalSheet();
     case 'lview': try { localStorage.setItem('bt:lview', el.dataset.k); } catch (e) {} el.setAttribute('aria-checked', el.dataset.k === 'l'); setTimeout(render, 170); return;
     case 'edit-places': return placesSheet();
-    case 'rank-open': if (hasRole(me(), 'admin') || hasRole(me(), 'board')) arxGo('rank'); return;
+    case 'rank-open': if (hasRole(me(), 'admin') || hasRole(me(), 'board')) { arx.over = true; arx.goto = 'rank'; arxSync(); } return;
     case 'roles-open': return rpOpen();
     case 'edit-types': return typesSheet();
     case 'edit-instruments': ui.gsub = 'sec'; render(); return;
