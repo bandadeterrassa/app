@@ -1,6 +1,6 @@
 /* Service worker: notificacions push + memòria cau de l'aplicació per obrir-la sense connexió.
    Les dades (Supabase) no passen per aquí: l'app en desa una còpia local pròpia. */
-const CACHE = 'bt-shell-v3';
+const CACHE = 'bt-shell-v4';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icones/icon-192.png', 'icones/icon-512.png', 'icones/favicon-32.png', 'icones/apple-touch-icon.png'];
 const EXTRA = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js'];
 self.addEventListener('install', e => {

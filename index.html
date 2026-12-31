@@ -7,8 +7,8 @@
 <meta name="description" content="Assajos, repertori i assistència de la Banda de Terrassa.">
 <link rel="icon" href="icones/favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png?v=4">
-<link rel="apple-touch-icon" sizes="180x180" href="icones/apple-touch-icon.png?v=4">
-<link rel="manifest" href="manifest.webmanifest?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="icones/apple-touch-icon.png?v=5">
+<link rel="manifest" href="manifest.webmanifest?v=5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Banda de Terrassa">
@@ -1660,6 +1660,52 @@ input.inp.accamt{font-family:var(--serif);font-size:38px!important;line-height:1
   :is(.btn,.circ,.circb,.chip,.backbtn,.backpill,#tabbar .t,.scard,.blk,.stile,button.set,.hf .tap):active{scale:none!important;opacity:.7}
   :is(#sheet-root) .dim,:is(#sheet-root) .sheet,#toast-root .toast{animation:fd var(--mv-base) ease-out!important}
 }
+/* ===== Calendari: llista de sessions ===== */
+.calx .mon{margin:18px 4px 8px}
+.calx .cx-sheet{background:#fff;border-radius:24px;overflow:hidden}
+.calx .cx-day{display:flex;align-items:stretch;padding-right:4px}
+.calx .cx-day+.cx-day{border-top:1px solid #E6EAF0}
+.calx .cx-date{width:56px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding-bottom:3px;color:#0F2236}
+.calx .cx-date b{font-size:28px;line-height:1;letter-spacing:-.03em}
+.calx .cx-date span{font-size:13px;line-height:1;font-weight:600;color:#5B6B80}
+.calx .cx-list{flex:1;min-width:0}
+.calx .cx-blk{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:100%;min-height:80px;text-align:left;position:relative;font:inherit;color:var(--ink);padding:11px 14px 11px 18px}
+.calx .cx-blk+.cx-blk{border-top:1px solid #E6EAF0}
+.calx .cx-blk:active{opacity:.7}
+.calx .cx-bar{position:absolute;left:0;top:12px;bottom:12px;width:4px;display:flex;flex-direction:column;gap:3px}
+.calx .cx-bar>i{flex:1;border-radius:2px}
+.calx .cx-t{display:block;font-weight:700;font-size:17px;line-height:1.25;padding-right:20px}
+.calx .cx-t .perf{margin-right:5px}
+.calx .cx-meta{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+.calx .cx-lab{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.calx .cx-steps{display:block;align-self:stretch;margin-top:3px}
+.calx .cx-step{display:grid;grid-template-columns:auto auto 1fr;column-gap:6px;align-items:baseline;position:relative;padding:2px 0 2px 16px;font-size:13px;line-height:18px;color:var(--ink2)}
+.calx .cx-step b{font-weight:400;font-variant-numeric:tabular-nums}
+.calx .cx-step i{font-style:normal;color:#8796AC}
+.calx .cx-pl{display:block}
+.calx .cx-step::before{content:"";position:absolute;left:0;top:7.5px;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--k);background:#fff;box-sizing:border-box;z-index:1}
+.calx .cx-step:not(.main)::after{content:"";position:absolute;left:3px;top:11px;bottom:-11px;width:1px;background:var(--k);opacity:.45}
+.calx .cx-step:has(+.main)::after{bottom:-13px}
+.calx .cx-step.main{display:flex;flex-wrap:wrap;font-size:15px;line-height:22px;font-weight:700;color:var(--ink)}
+.calx .cx-step.main b{font-weight:700}
+.calx .cx-step.main i{color:var(--ink)}
+.calx .cx-step.main::before{top:9.5px;background:var(--k)}
+.calx .spill.n{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0;border:0}
+.calx .spill.o{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0;border:0}
+.calx .spill.dotp{position:absolute!important;right:6px;top:21.6px!important;translate:0 -50%;height:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important;line-height:0;display:flex;align-items:center}
+.calx .spill.w{position:absolute!important;right:12px;top:11px;margin:0}
+.calx .cx-blk:has(.spill.w) .cx-t{padding-right:64px}
+.calx .cx-date.past,.calx .cx-blk.past{opacity:.55}
+.calx .cx-date.off,.calx .cx-blk.off{opacity:.34}
+@media (min-width:900px){
+  #view .scroll:has(.calx)>*{max-width:720px;margin-left:auto!important;margin-right:auto!important}
+  .calx .cx-date{width:78px}
+  .calx .cx-date b{font-size:32px}
+  .calx .cx-blk{padding:12px 14px 12px 26px}
+  .calx .cx-step{font-size:14px}
+  .calx .cx-step.main{font-size:16px}
+  .calx .spill.dotp{top:22.6px!important;right:14px}
+}
 </style>
 </head>
 <body>
@@ -2588,10 +2634,12 @@ const frame = cols => cols.map((c, i) => `<i class="par" style="--c:${okColor(c)
 /** Espais fins al voltant del punt volat «·», perquè no quedi enganxat al text. */
 function spaceDots(root) {
   if (!root) return;
-  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => /\s·\s/.test(n.nodeValue) && !/^(TEXTAREA|SCRIPT|STYLE)$/.test(n.parentNode.nodeName) ? 1 : 2 });
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => /[ \n\t]·[ \n\t]/.test(n.nodeValue) && !/^(TEXTAREA|SCRIPT|STYLE)$/.test(n.parentNode.nodeName) ? 1 : 2 });
   const ns = []; while (w.nextNode()) ns.push(w.currentNode);
-  ns.forEach(n => { n.nodeValue = n.nodeValue.replace(/\s·\s/g, ' \u2009·\u2009 '); });
+  ns.forEach(n => { n.nodeValue = n.nodeValue.replace(/[ \n\t]·[ \n\t]/g, ' \u2009·\u2009 '); });
 }
+
+['#view', '#sheet-root'].forEach(sel => { const el = document.querySelector(sel); if (el) new MutationObserver(list => new Set(list.map(m => m.target)).forEach(spaceDots)).observe(el, { childList: true, subtree: true }); });
 
 /** Cercle d'un avís: buit mentre no s'ha llegit; amb color (groc la falta, blau el retard) quan el cap de secció l'ha marcat com a llegit. */
 const incKey = i => i.status === 'pending' ? 'W' : (i.kind === 'late' ? 'R' : 'F');
@@ -3816,29 +3864,39 @@ function scardPill(s, opts = {}) {
   if (viewOnly(u) && sessionIsDone(s)) { const c = sessionCounts(s); if (c.total > 0 && c.none < c.total) pill = `<span class="spill w">${pct(rate(c))}</span>`; }
   return pill;
 }
-function scard(s, opts = {}) {
-  const pill = scardPill(s, opts), off = pill.includes('spill o');
-  const short = (s.type || 'Assaig') === defaultType();
-  return `<button class="scard ${sessionIsDone(s) ? 'past' : ''}" data-act="sess-info" data-sid="${s.id}">${frame(s.projs.map(p => p.color))}
-    <div class="d"><b>${Number(s.date.slice(8, 10))}</b><span>${wdShort(s.date)}</span></div>
-    <div class="x"><div class="a">${isPerf(s) ? starI(15) : ''}${esc(s.type || 'Assaig')}</div>
-      <div class="s13 muted" style="margin-top:2px">${timeRange(s) ? esc(timeRange(s)) + ' · ' : ''}${esc(s.place || 'Sense ubicació')}</div>
-      ${extraChips(s)}<div class="tagp">${s.projs.map(p => pj(p)).join('')}${off ? pill : ''}</div></div>${off ? '' : pill}</button>`;
+/** Calendari: un full per mes, amb la data a l'esquerra i una barra del color del projecte a cada sessió. */
+function calBar(s) {
+  const c = s.projs.map(p => okColor(p.color));
+  return `<i class="cx-bar">${(c.length ? c : ['#CBD3DD']).map(x => `<i style="background:${x}"></i>`).join('')}</i>`;
 }
-/** Un dia amb més d'una sessió: una sola targeta amb un bloc per sessió. Si totes són del mateix projecte, l'etiqueta del projecte surt una sola vegada. */
-function dayCard(g, nextId) {
-  const first = g[0], projs = [];
-  g.forEach(s => s.projs.forEach(p => { if (!projs.some(x => x.id === p.id)) projs.push(p); }));
-  const same = projs.length === 1;
-  const cols = same ? [projs[0].color] : projs.slice(0, 2).map(p => p.color);
-  const blocks = g.map(s => {
-    const short = (s.type || 'Assaig') === defaultType();
-    return `<button class="blk" data-act="sess-info" data-sid="${s.id}"><div class="bx"><div class="a">${isPerf(s) ? starI(15) : ''}${esc(s.type || 'Assaig')}</div>
-      <div class="s13 muted" style="margin-top:2px">${timeRange(s) ? esc(timeRange(s)) + ' · ' : ''}${esc(s.place || 'Sense ubicació')}</div>${extraChips(s)}${(() => { const pl = scardPill(s, { next: s.id === nextId }), off = pl.includes('spill o'); return (same && !off) ? '' : `<div class="tagp">${same ? '' : s.projs.map(p => pj(p)).join('')}${off ? pl : ''}</div>`; })()}</div>${(() => { const pl = scardPill(s, { next: s.id === nextId }); return pl.includes('spill o') ? '' : pl; })()}</button>`;
-  }).join('');
-  return `<div class="scard multi ${g.every(sessionIsDone) ? 'past' : ''}">${frame(cols)}
-    <div class="d"><b>${Number(first.date.slice(8, 10))}</b><span>${wdShort(first.date)}</span></div>
-    <div class="x">${blocks}${same ? `<div class="tagp shr">${pj(projs[0])}</div>` : ''}</div></div>`;
+/** Horari d'una actuació: prova de so i convocatòria en una línia de temps que acaba a l'hora de l'actuació. */
+function calSteps(s) {
+  const ex = extrasOf(s), when = timeRange(s);
+  const rows = ex.map(e => `<span class="cx-step"><b>${esc(e.t)}</b><i>·</i><span>${e.k === 'sound' ? 'Prova de so' : 'Convocatòria'}${e.p ? `<span class="cx-pl">${esc(e.p)}</span>` : ''}</span></span>`).join('');
+  if (!rows && !when) return '';
+  const col = s.projs.length ? okColor(s.projs[0].color) : '#8796AC';
+  return `<span class="cx-steps" style="--k:${col}">${rows}<span class="cx-step main">${when ? `<b>${esc(when)}</b><i>·</i>` : ''}<span>Actuació</span></span></span>`;
+}
+function calBlock(s, nextId) {
+  const pill = scardPill(s, { next: s.id === nextId }), off = pill.includes('spill o');
+  const place = esc(s.place || 'Sense ubicació');
+  const info = isPerf(s)
+    ? `<span class="cx-meta">${place}</span>${calSteps(s)}`
+    : `<span class="cx-meta">${timeRange(s) ? esc(timeRange(s)) + ' · ' : ''}${place}</span>${extrasOf(s).map(e => `<span class="cx-meta">${e.k === 'sound' ? 'Prova de so' : 'Convocatòria'} · ${esc(e.t)}${e.p ? ' · ' + esc(e.p) : ''}</span>`).join('')}`;
+  return `<button class="cx-blk ${off ? 'off' : ''} ${sessionIsDone(s) ? 'past' : ''}" data-act="sess-info" data-sid="${s.id}"${s.id === nextId ? ' data-next' : ''}>${calBar(s)}<span class="cx-t">${isPerf(s) ? starI(15) : ''}${esc(s.type || 'Assaig')}</span>${info}${s.projs.length ? `<span class="cx-lab">${s.projs.map(p => pj(p)).join('')}</span>` : ''}${pill}</button>`;
+}
+function calList(groups, nextId) {
+  const months = [];
+  groups.forEach(g => {
+    const k = monthYear(g[0].date); let m = months[months.length - 1];
+    if (!m || m.k !== k) months.push(m = { k, days: [] });
+    m.days.push(g);
+  });
+  const date = g => {
+    const off = g.every(s => scardPill(s).includes('spill o')), past = g.every(sessionIsDone);
+    return `<span class="cx-date ${off ? 'off' : ''} ${past ? 'past' : ''}"><b>${Number(g[0].date.slice(8, 10))}</b><span>${wdShort(g[0].date)}</span></span>`;
+  };
+  return months.map(m => `<section><div class="mon">${esc(m.k)}</div><div class="cx-sheet">${m.days.map(g => `<div class="cx-day">${date(g)}<div class="cx-list">${g.map(s => calBlock(s, nextId)).join('')}</div></div>`).join('')}</div></section>`).join('');
 }
 function viewCal() {
   const u = me(), canP = can.newProject();
@@ -3851,11 +3909,10 @@ function viewCal() {
   const chips = `<div class="chips">${seasonChip()}${seasonProjects().length ? `<button class="chip ${sel ? 'on' : ''}" data-act="pick-proj" data-scope="cal">${sel && pc ? `<span class="dot" style="background:${okColor(pc.color)}"></span>${esc(pc.name)}` : 'Projecte'} ${chv(sel ? 'color:#fff' : '')}</button>` : ''}${seasonClosed() ? '' : `<button class="chip ${ui.calPast ? 'on' : ''}" data-act="cal-past">Anteriors</button>`}</div>`;
   let ls = (ui.calPast || seasonClosed()) ? L.slice() : L.filter(s => !sessionIsDone(s));   // «Anteriors» afegeix les passades (difuminades) a les futures
   if (sel) ls = ls.filter(s => (s.projIds || []).includes(ui.calProj));
-  const nx = L.find(s => !sessionIsDone(s)); let last = '';
+  const nx = L.find(s => !sessionIsDone(s));
   const groups = []; ls.forEach(x => { const g = groups[groups.length - 1]; if (g && g[0].date === x.date) g.push(x); else groups.push([x]); });
-  const body = groups.map(g => { const k = monthYear(g[0].date); const head = k !== last ? `<div class="mon">${esc(k)}</div>` : ''; last = k;
-    return head + (g.length > 1 ? dayCard(g, nx && nx.id) : scard(g[0], { next: nx && g[0].id === nx.id })); }).join('');
-  return bar + chips + seasonBanner() + (body ? `<div class="cgrid">${body}</div>` : emptyBox('Cap sessió', 'No hi ha sessions amb aquest filtre.', '<button class="btn s" data-act="cal-proj" data-id="all" style="margin:0 auto">Treu el filtre</button>'));
+  const body = calList(groups, nx && nx.id);
+  return bar + chips + seasonBanner() + (body ? `<div class="calx">${body}</div>` : emptyBox('Cap sessió', 'No hi ha sessions amb aquest filtre.', '<button class="btn s" data-act="cal-proj" data-id="all" style="margin:0 auto">Treu el filtre</button>'));
 }
 /** Llista de projectes: gestió completa per a Junta/administració, consulta amb estat per a la resta. */
 function viewProjects() {
@@ -6865,7 +6922,7 @@ document.addEventListener('click', async e => {
     case 'season-new': return seasonNewSheet();
     case 'season-create': return seasonCreate();
     case 'cal-proj': ui.calProj = el.dataset.id; save(); render(); return;
-    case 'cal-past': ui.calPast = !ui.calPast; render(); { const sc = $('#view .scroll'), nx = document.querySelector('.scard .spill.n'); if (sc) sc.scrollTop = ui.calPast && nx ? Math.max(0, nx.closest('.scard').offsetTop - 110) : 0; } return;
+    case 'cal-past': ui.calPast = !ui.calPast; render(); { const sc = $('#view .scroll'), nx = document.querySelector('.calx [data-next]'); if (sc) sc.scrollTop = ui.calPast && nx ? Math.max(0, nx.closest('.cx-day').offsetTop - 110) : 0; } return;
     case 'cal-mode': ui.calMode = el.dataset.id; save(); render(); return;
     case 'stats-proj': ui.statsProj = el.dataset.id; save(); render(); return;
     case 'pick-proj': return projectPickerSheet(el.dataset.scope);
